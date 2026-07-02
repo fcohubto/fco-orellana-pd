@@ -1,0 +1,168 @@
+/* ============================================================
+   TUU — Product Designer Challenge
+   Sistema: fcoux.pd
+   Base: base.css + caso.css
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   Problem Statement
+------------------------------------------------------------ */
+
+.problem-statement h2 {
+    font-size: var(--text-h2);
+    line-height: var(--lh-normal);
+    letter-spacing: var(--ls-normal);
+    color: var(--text);
+    margin-bottom: var(--sp-6);
+}
+
+.problem-statement .col-text h3 {
+    display: inline-block;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: var(--sp-4);
+    letter-spacing: .15em;
+}
+
+.problem-statement .col-text p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--text-soft);
+}
+
+.problem-statement .data-box {
+    border-left: 4px solid var(--accent);
+}
+
+
+/* ------------------------------------------------------------
+   Insight Cards
+------------------------------------------------------------ */
+
+.section-wrapper .hypo-item,
+.guerrilla-box .hypo-item {
+    padding: 32px;
+    background: transparent;
+    border: 1px solid var(--c-border-mid);
+    border-radius: var(--card-radius);
+    box-shadow: none;
+}
+
+.section-wrapper .hypo-item:hover,
+.guerrilla-box .hypo-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,.08);
+}
+
+
+/* ------------------------------------------------------------
+   Challenge Cards
+------------------------------------------------------------ */
+
+.card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: var(--sp-2);
+    font-size: 32px;
+}
+
+.guerrilla-box h4 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+/* ------------------------------------------------------------
+   Quote
+------------------------------------------------------------ */
+
+.user-info {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    margin-top: var(--sp-6);
+    display: block;
+    letter-spacing: .04em;
+}
+
+
+/* ------------------------------------------------------------
+   Images
+------------------------------------------------------------ */
+
+.image-zoom-trigger {
+    cursor: zoom-in;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.zoom-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: var(--accent);
+    color: var(--text-on-color);
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 1.125rem;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.image-zoom-trigger:hover .zoom-hint {
+    opacity: 1;
+}
+
+
+/* ------------------------------------------------------------
+   TUU Specific
+------------------------------------------------------------ */
+
+.tuu-opportunity-card {
+    padding: 32px;
+    border: 1px solid var(--c-border-mid);
+    border-radius: var(--card-radius);
+}
+
+.tuu-opportunity-card h4 {
+    margin-bottom: var(--sp-3);
+}
+
+.tuu-priority-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.tuu-framework-card {
+    padding: 32px;
+    border: 1px solid var(--c-border-mid);
+    border-radius: var(--card-radius);
+}
+
+
+/* ------------------------------------------------------------
+   Mobile
+------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+
+    .zoom-hint {
+        display: none;
+    }
+
+    .section-wrapper .hypo-item,
+    .guerrilla-box .hypo-item {
+        padding: 24px;
+    }
+
+}
