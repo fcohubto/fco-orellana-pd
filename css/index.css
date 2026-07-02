@@ -76,22 +76,6 @@
 }
 
 
-/* 4. ABOUT */
-
-.section-about {
-  padding: var(--sp-14) 0;
-  border-bottom: 1px solid var(--c-border);
-}
-
-.about-lead {
-  font-size: var(--text-md);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-relaxed);
-  color: var(--c-ink-soft);
-  max-width: 640px;
-  margin-bottom: var(--sp-10);
-}
-
 /* STATS STRIP — 3 métricas de proyectos distintos */
 
 .stats-strip {
@@ -359,6 +343,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--c-border);
+  margin-top: var(--sp-12);
   padding-top: var(--sp-8);
   gap: var(--sp-8);
 }
