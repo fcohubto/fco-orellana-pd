@@ -118,7 +118,7 @@
 }
 
 .stat-label {
-  font-size: 1rem;
+  font-size: var(--text-sm);
   font-weight: var(--fw-regular);
   color: var(--c-ink-soft);
   line-height: var(--lh-normal);
