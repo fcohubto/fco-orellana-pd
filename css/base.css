@@ -341,13 +341,11 @@ html[data-theme="light"] .navbar {
 .tag-primary {
   color: var(--c-cyan);
   border: 1px solid rgba(62, 198, 212, 0.28);
-   font-size: var(--text-xs);
 }
 
 .tag-secondary {
   color: var(--c-ink-soft);
   border: 1px solid var(--c-border-mid);
-  font-size: var(--text-xs);
 }
 
 

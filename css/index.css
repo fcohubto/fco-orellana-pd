@@ -10,7 +10,7 @@
   align-items: center;
   gap: var(--sp-3);
   font-size: var(--text-sm);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--c-cyan);
@@ -31,7 +31,7 @@
 
 .section-label {
   font-size: var(--text-sm);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--c-cyan);
@@ -168,7 +168,7 @@
 
 .case-num {
   font-size: var(--text-sm);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--ls-wider);
   text-transform: uppercase;
   color: var(--c-cyan);
@@ -397,7 +397,7 @@
   font-weight: var(--fw-medium);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: var(--c-ink-muted);
+  color: var(--c-ink-soft);
 }
 
 .whoami-logos-row {
