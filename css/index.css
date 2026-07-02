@@ -343,7 +343,78 @@
 }
 
 
-/* 6. CONTACTO */
+/* 6. QUIÉN SOY */
+
+.section-whoami {
+  padding: var(--sp-16) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.whoami-lead {
+  font-size: var(--text-md);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-relaxed);
+  color: var(--c-ink-soft);
+  max-width: 640px;
+  margin-bottom: var(--sp-10);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--c-border);
+  padding-top: var(--sp-8);
+  gap: var(--sp-8);
+}
+
+.pillar-title {
+  font-size: var(--text-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--c-ink);
+  letter-spacing: var(--ls-normal);
+  margin-bottom: var(--sp-3);
+}
+
+.pillar-body {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-relaxed);
+  color: var(--c-ink-soft);
+}
+
+.whoami-logos {
+  margin-top: var(--sp-12);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--c-border);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.whoami-logos-label {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-ink-muted);
+}
+
+.whoami-logos-row {
+  display: flex;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.whoami-logos-row span {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--fw-medium);
+  color: var(--c-ink-soft);
+}
+
+
+/* 7. CONTACTO */
 
 .section-contact {
   padding: var(--sp-20) 0;
@@ -376,7 +447,7 @@
 }
 
 
-/* 7. RESPONSIVE */
+/* 8. RESPONSIVE */
 
 @media (max-width: 900px) {
   .project-card-link {
@@ -453,6 +524,11 @@
   }
 
   .stats-strip {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+
+  .pillars-grid {
     grid-template-columns: 1fr;
     gap: var(--sp-6);
   }
