@@ -409,7 +409,7 @@
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-tight);
   color: var(--c-ink);
-  margin-bottom: var(--sp-4);
+  margin-bottom: var(--sp-6);
 }
 
 .section-contact p {
