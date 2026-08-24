@@ -624,7 +624,6 @@
 .pos-t-label {
     font-size: var(--text-sm);
     color: var(--text-soft);
-    opacity: 0.55;
     letter-spacing: var(--ls-label);
     text-transform: uppercase;
 }
@@ -664,7 +663,6 @@
 .pos-caption {
     font-size: var(--text-sm);
     color: var(--text-soft);
-    opacity: 0.5;
     max-width: 440px;
     line-height: var(--lh-relaxed);
 }

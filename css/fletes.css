@@ -7,6 +7,35 @@
 
 /* Elementos únicos de este caso */
 
+.lightbox {
+    pointer-events: auto;
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--surface);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox img {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    object-fit: contain;
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
 .bg-surface-2 {
     background-color: var(--surface-2);
 }
@@ -185,6 +214,12 @@
     padding: 40px;
 }
 
+.phone-mockup-wrap--pair {
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
 .phone-mockup {
     width: 220px;
     border-radius: 28px;
@@ -211,6 +246,26 @@
     flex-direction: column;
     gap: 12px;
     min-height: 380px;
+}
+
+.phone-screen--img {
+    padding: 0;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.phone-screenshot {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+}
+
+.phone-caption {
+    margin-top: 12px;
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--c-ink-soft);
 }
 
 .ph-label {
@@ -355,7 +410,6 @@
     text-transform: uppercase;
     letter-spacing: var(--ls-label);
     color: var(--text-soft);
-    opacity: 0.45;
 }
 
 @media (max-width: 900px) {

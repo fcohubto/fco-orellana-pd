@@ -243,15 +243,9 @@
   position: relative;
 }
 
-/* Divisor vertical centrado — sin padding en las cards */
-.projects-row::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: var(--c-border);
+/* Divisores verticales entre cards — escala a cualquier número de columnas */
+.projects-row .project-card:not(:first-child) {
+  border-left: 1px solid var(--c-border);
 }
 
 .projects-row .project-card {
@@ -280,8 +274,16 @@
   gap: var(--sp-4);
 }
 
+.projects-row--compact {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .projects-row--compact .project-description {
   font-size: var(--text-sm);
+}
+
+.projects-row--compact .project-card:not(:first-child) {
+  padding-left: var(--sp-6);
 }
 
 /* Borde inferior del último row */
@@ -328,6 +330,17 @@
 .section-whoami {
   padding: var(--sp-16) 0;
   border-bottom: 1px solid var(--c-border);
+}
+
+.whoami-statement {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--c-ink);
+  max-width: 700px;
+  margin-bottom: var(--sp-5);
 }
 
 .whoami-lead {
@@ -383,15 +396,22 @@
 
 .whoami-logos-row {
   display: flex;
+  align-items: center;
   gap: var(--sp-6);
   flex-wrap: wrap;
 }
 
 .whoami-logos-row span {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--fw-medium);
-  color: var(--c-ink-soft);
+  font-size: var(--text-xl);
+  font-weight: var(--fw-black);
+  letter-spacing: var(--ls-tight);
+  color: var(--c-ink);
+}
+
+.whoami-logos-row span:not(:last-child) {
+  padding-right: var(--sp-6);
+  border-right: 1px solid var(--c-border-mid);
 }
 
 
@@ -444,16 +464,13 @@
     gap: 0;
   }
 
-  .projects-row::after {
-    display: none;
+  .projects-row .project-card:not(:first-child) {
+    border-left: none;
+    padding-left: 0;
   }
 
-  .projects-row .project-card:first-child {
+  .projects-row .project-card:not(:last-child) {
     border-bottom: 1px solid var(--c-border);
-  }
-
-  .projects-row .project-card:last-child {
-    border-bottom: none;
   }
 
   .projects-row .project-card-link {

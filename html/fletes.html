@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FleteApp | fcoux.pd</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -40,12 +41,12 @@
     <nav class="breadcrumb-nav case-nav" aria-label="Navegación entre casos">
         <div class="container">
             <div class="case-nav-track">
-                <a href="../html/ecosistemas.html" class="case-nav-prev">
+                <a href="../html/ecosistemas.html" class="case-nav-prev" aria-label="Caso anterior: Ecosistema POS">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
                     <span class="case-nav-label">Ecosistema POS</span>
                 </a>
                 <span class="case-nav-identity">Caso 3 de 5</span>
-                <a href="../html/haulmer.html" class="case-nav-next">
+                <a href="../html/haulmer.html" class="case-nav-next" aria-label="Caso siguiente: TUU Workspace">
                     <span class="case-nav-label">TUU Workspace</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
@@ -103,7 +104,7 @@
                 <div class="container">
                     <div class="process-header">
                         <span class="eyebrow">Métricas del proyecto</span>
-                        <h3 class="feature-title">Lo que cambió</h3>
+                        <h2 class="feature-title">Lo que cambió</h2>
                     </div>
                     <div class="metrics-grid mt-60">
                         <div class="metric-card">
@@ -299,12 +300,12 @@
                             <div class="hypothesis-grid" style="grid-template-columns: 1fr;">
                                 <article class="hypo-item hypo-item--card">
                                     <span class="card-icon">🏠</span>
-                                    <h4>Catálogo por habitación, no por artículo</h4>
+                                    <h3>Catálogo por habitación, no por artículo</h3>
                                     <p>Esta fue la decisión de diseño más importante. El transportista piensa en "un dormitorio", no en "1 cama + 2 veladores + 1 cómoda". Agrupar por habitación redujo el tiempo de entrada de datos a menos de la mitad — y eliminó la necesidad de que el usuario memorizara nombres de artículos.</p>
                                 </article>
                                 <article class="hypo-item hypo-item--card">
                                     <span class="card-icon">💾</span>
-                                    <h4>localStorage sin backend</h4>
+                                    <h3>localStorage sin backend</h3>
                                     <p>Cero costos de infraestructura en el MVP. El perfil del transportista, la tarifa base y el historial de las últimas 10 cotizaciones persisten en el dispositivo. Sin cuenta, sin contraseña, sin servidor.</p>
                                 </article>
                             </div>
@@ -318,7 +319,7 @@
 
                 <div class="process-header mt-60">
                     <span class="eyebrow">Estructura del catálogo</span>
-                    <h4 class="feature-title">7 categorías · 57 artículos con volumen real</h4>
+                    <h3 class="feature-title">7 categorías · 57 artículos con volumen real</h3>
                     <p class="section-description mt-24">Cada artículo tiene un m³ calibrado con medidas reales de transporte (caja envolvente). El transportista selecciona por habitación — no escribe nombres ni ingresa números.</p>
                 </div>
                 <div class="catalog-grid mt-40">
@@ -409,85 +410,25 @@
                     </div>
 
                     <div class="col-visual">
-                        <div class="phone-mockup-wrap">
-    <div class="phone-mockup">
-        <div class="phone-notch"></div>
-
-        <div class="phone-screen">
-
-            <div>
-                <p class="ph-label">FleteApp</p>
-                <p class="ph-title">
-                    Cotización en proceso
-                </p>
-            </div>
-
-            <div class="ph-bar-wrap">
-                <div class="ph-bar-label">
-                    <span>Capacidad utilizada</span>
-                    <span>64%</span>
-                </div>
-
-                <div class="ph-bar">
-                    <div class="ph-bar-fill"></div>
-                </div>
-            </div>
-
-            <div class="ph-sep"></div>
-
-            <div class="ph-row">
-                <span class="ph-row-label">Origen</span>
-                <span class="ph-row-value">Santiago Centro</span>
-            </div>
-
-            <div class="ph-row">
-                <span class="ph-row-label">Destino</span>
-                <span class="ph-row-value">Providencia</span>
-            </div>
-
-            <div class="ph-row">
-                <span class="ph-row-label">Distancia</span>
-                <span class="ph-row-value">12 km</span>
-            </div>
-
-            <div class="ph-sep"></div>
- <p class="ph-label">Espacios seleccionados</p>
-
-            <div class="ph-categories">
-                <div class="ph-cat is-selected">Dormitorio</div>
-                <div class="ph-cat is-selected">Living</div>
-                <div class="ph-cat is-selected">Cocina</div>
-                <div class="ph-cat">Lavadero</div>
-                <div class="ph-cat">Terraza</div>
-                <div class="ph-cat">Bodega</div>
-            </div>
-            <div class="ph-sep"></div>
-            <div class="ph-row">
-                <span class="ph-row-label">Volumen</span>
-                <span class="ph-row-value">7.5 m³</span>
-            </div>
-
-            <div class="ph-row">
-                <span class="ph-row-label">Viajes</span>
-                <span class="ph-row-value">1</span>
-            </div>
-
-            <div class="ph-row">
-                <span class="ph-row-label">Costo</span>
-                <span class="ph-row-value">$45.000</span>
-            </div>
-
-            <div class="ph-sep"></div>
-
-           
-
-            <div class="ph-btn">
-                Compartir
-            </div>
-
-        </div>
-    </div>
-</div>
+                        <div class="phone-mockup-wrap phone-mockup-wrap--pair">
+                            <div class="phone-mockup">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen phone-screen--img">
+                                    <img src="../media/fletes-articulos.png" alt="FleteApp — selección de artículos por habitación, con volumen y ocupación calculados en tiempo real" class="phone-screenshot js-zoomable" loading="lazy">
+                                </div>
+                                <p class="phone-caption">Selección de artículos</p>
+                            </div>
+                            <div class="phone-mockup">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen phone-screen--img">
+                                    <img src="../media/fletes-resumen.png" alt="FleteApp — resumen de cotización con barra de ocupación del camión al 64% y presupuesto final" class="phone-screenshot js-zoomable" loading="lazy">
+                                </div>
+                                <p class="phone-caption">Resumen y cotización</p>
+                            </div>
+                        </div>
+                        <div id="lightbox-overlay" class="lightbox">
+                            <img id="lightbox-img" src="" alt="Zoom">
+                        </div>
                     </div>
                 </div>
 
@@ -612,24 +553,24 @@
                         <div class="main-impact-column">
                             <div class="metric-card">
                                 <span class="impact-label">Validado en terreno</span>
-                                <h4>Cotización cerrada en la visita, no al día siguiente</h4>
+                                <h3>Cotización cerrada en la visita, no al día siguiente</h3>
                                 <p>Antes: el transportista llamaba con el precio después de "calcularlo". Ahora: muestra el presupuesto al final de la visita.</p>
                             </div>
                             <div class="metric-card">
                                 <span class="impact-label">Feedback directo</span>
-                                <h4>La barra de ocupación fue lo más pedido</h4>
+                                <h3>La barra de ocupación fue lo más pedido</h3>
                                 <p>Ningún brief original la mencionaba. Apareció en el primer testing: "necesito saber si cabe en un viaje o son dos".</p>
                             </div>
                         </div>
                         <div class="secondary-impact-column">
                             <div class="metric-card">
                                 <span class="impact-label">Lección técnica</span>
-                                <h4>El offline no era un nice-to-have</h4>
+                                <h3>El offline no era un nice-to-have</h3>
                                 <p>La primera versión requería conexión. En la segunda visita de testing, el transportista estaba en un sótano sin señal. Eso convirtió el offline en obligatorio.</p>
                             </div>
                             <div class="metric-card roadmap-card">
                                 <span class="impact-label">Próximo paso</span>
-                                <h4>Backend cuando haya masa crítica de usuarios</h4>
+                                <h3>Backend cuando haya masa crítica de usuarios</h3>
                                 <p>No antes. Agregar un servidor sin necesidad real es agregar costos y complejidad sin valor para el transportista.</p>
                             </div>
                         </div>

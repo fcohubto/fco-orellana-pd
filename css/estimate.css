@@ -152,7 +152,6 @@
     text-transform: uppercase;
     letter-spacing: var(--ls-label);
     color: var(--text-soft);
-    opacity: 0.5;
     margin-bottom: var(--sp-3);
 }
 
@@ -277,7 +276,6 @@
     text-transform: uppercase;
     letter-spacing: var(--ls-label);
     color: var(--text-soft);
-    opacity: 0.6;
 }
 
 .hh-cat {
@@ -394,7 +392,6 @@
     text-transform: uppercase;
     letter-spacing: var(--ls-label);
     color: var(--text-soft);
-    opacity: 0.35;
     padding: var(--sp-2) 0;
 }
 
