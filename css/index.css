@@ -238,7 +238,7 @@
 .projects-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 var(--sp-12);
+  gap: 0;
   border-top: 1px solid var(--c-border);
   position: relative;
 }
@@ -246,11 +246,19 @@
 /* Divisores verticales entre cards — escala a cualquier número de columnas */
 .projects-row .project-card:not(:first-child) {
   border-left: 1px solid var(--c-border);
-  padding-left: var(--sp-6);
 }
 
 .projects-row .project-card {
   border-top: none;
+  padding-inline: var(--sp-8);
+}
+
+.projects-row .project-card:first-child {
+  padding-left: 0;
+}
+
+.projects-row .project-card:last-child {
+  padding-right: 0;
 }
 
 .projects-row .project-card-link {
@@ -281,10 +289,6 @@
 
 .projects-row--compact .project-description {
   font-size: var(--text-sm);
-}
-
-.projects-row--compact .project-card:not(:first-child) {
-  padding-left: var(--sp-6);
 }
 
 /* Borde inferior del último row */
@@ -463,6 +467,10 @@
   .projects-row {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .projects-row .project-card {
+    padding-inline: 0;
   }
 
   .projects-row .project-card:not(:first-child) {
