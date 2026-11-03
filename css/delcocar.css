@@ -1,0 +1,139 @@
+/* ============================================================
+   Sitio web de Delcocar: caso de estudio
+   Componentes compartidos: base.css + caso.css + restaurante.css
+   Aquí va solo lo propio de este caso.
+   ============================================================ */
+
+/* --- Decisiones: cuatro tarjetas en dos columnas, sin una sola al final --- */
+
+.hypothesis-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* --- Evolución del sitio: tres momentos --- */
+
+.site-evolution {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-6);
+}
+
+.site-shot {
+    margin: 0;
+}
+
+.site-shot__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--c-border-mid);
+    border-radius: var(--radius-sm);
+}
+
+.site-shot__date {
+    display: block;
+    margin-top: var(--sp-4);
+    font-size: var(--text-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--c-cyan);
+}
+
+.site-shot__caption {
+    margin-top: var(--sp-1);
+    font-size: var(--text-sm);
+    line-height: var(--lh-relaxed);
+    color: var(--c-ink-soft);
+}
+
+/* --- Escritorio y teléfono --- */
+
+.site-devices {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: start;
+}
+
+/* --- Cronología del proyecto --- */
+
+.case-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--c-border-mid);
+}
+
+.case-timeline__item {
+    display: grid;
+    grid-template-columns: var(--sp-32) minmax(0, 1fr);
+    gap: var(--sp-6);
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--c-border);
+}
+
+.case-timeline__date {
+    font-size: var(--text-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--c-cyan);
+}
+
+.case-timeline__text {
+    font-size: var(--text-base);
+    line-height: var(--lh-relaxed);
+    color: var(--c-ink-soft);
+}
+
+/* --- Enlace al sitio publicado --- */
+
+.case-live-link {
+    display: inline-block;
+    margin-top: var(--sp-6);
+}
+
+/* --- Nota final y pie --- */
+
+.case-note {
+    padding-block: var(--sp-10);
+    font-size: var(--text-sm);
+    line-height: var(--lh-relaxed);
+    color: var(--c-ink-soft);
+}
+
+.case-footer {
+    padding-block: var(--sp-14);
+    border-top: 1px solid var(--c-border);
+    text-align: center;
+}
+
+.case-footer__text {
+    margin: 0;
+    font-size: var(--text-base);
+    color: var(--c-ink-soft);
+}
+
+@media (max-width: 900px) {
+    .hypothesis-grid--two,
+    .site-evolution {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    /* caso.css baja estos pasos a 12px; aquí se mantiene el mínimo de pantalla */
+    .chapter-step {
+        font-size: var(--text-sm);
+    }
+
+    .site-devices {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .site-devices .site-shot:last-child {
+        max-width: 280px;
+    }
+
+    .case-timeline__item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--sp-1);
+    }
+}

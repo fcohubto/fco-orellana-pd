@@ -246,6 +246,7 @@
 /* Divisores verticales entre cards — escala a cualquier número de columnas */
 .projects-row .project-card:not(:first-child) {
   border-left: 1px solid var(--c-border);
+  padding-left: var(--sp-6);
 }
 
 .projects-row .project-card {
