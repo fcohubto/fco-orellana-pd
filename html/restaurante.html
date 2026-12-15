@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pago en Restaurantes | fcoux.pd</title>
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/caso.css">
-    <link rel="stylesheet" href="../css/restaurante.css">
-    <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago en Restaurantes | fcoux.pd</title>
+  <meta name="description" content="Función de Transbank para dividir la cuenta en el terminal. Pruébala y mira cómo se hizo: investigación, flujo, pruebas y entrega.">
+  <meta property="og:title" content="Pago en Restaurantes | Francisco Orellana">
+  <meta property="og:description" content="Función de Transbank para dividir la cuenta en el terminal. Pruébala y mira cómo se hizo: investigación, flujo, pruebas y entrega.">
+  <meta property="og:image" content="https://fcohubto.github.io/fco-orellana-pd/media/preview.jpg">
+  <meta property="og:url" content="https://fcohubto.github.io/fco-orellana-pd/html/restaurante.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Roboto:wght@500&family=Sometype+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/pos.css">
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
-
 <body>
     <header class="navbar" id="navbar">
         <div class="container nav-content">
@@ -39,15 +42,233 @@
         </nav>
     </header>
 
+  <main>
+    <section class="stage container" aria-label="Prueba el terminal">
+      <div class="progress">
+        <ol class="steps" id="steps"></ol>
+        <button class="btn btn-outline progress__restart" id="restart" type="button">Dividir otra cuenta</button>
+      </div>
+
+      <div class="intro">
+        <h1 class="intro__title">Pago en Restaurantes</h1>
+        <p class="intro__text">Antes, el garzón sacaba el cálculo a mano en cada mesa. Diseñé esta función de Transbank para que lo haga el terminal.</p>
+      </div>
+
+      <div class="play">
+        <p class="hint" id="hint" aria-live="polite"></p>
+        <div class="pos" id="pos">
+          <div class="pos__slip" aria-hidden="true"></div>
+          <svg class="pos__shell" viewBox="0 0 320 582" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="g-body"><stop offset="0" stop-color="#1c2022"/><stop offset=".025" stop-color="#7b8484"/><stop offset=".06" stop-color="#4a5153"/><stop offset=".1" stop-color="#2e3335"/><stop offset=".9" stop-color="#2e3335"/><stop offset=".95" stop-color="#565e60"/><stop offset="1" stop-color="#1a1d1f"/></linearGradient>
+              <linearGradient id="g-side"><stop offset="0" stop-color="#121416"/><stop offset=".6" stop-color="#3c4244"/><stop offset="1" stop-color="#191c1e"/></linearGradient>
+              <linearGradient id="g-panel" x2="0" y2="1"><stop offset="0" stop-color="#17191b"/><stop offset=".5" stop-color="#24282a"/><stop offset="1" stop-color="#1a1d1f"/></linearGradient>
+              <linearGradient id="g-cover" x2="0" y2="1"><stop offset="0" stop-color="#2d394c"/><stop offset=".35" stop-color="#52637f"/><stop offset=".7" stop-color="#3a475d"/><stop offset="1" stop-color="#232b38"/></linearGradient>
+              <linearGradient id="g-label" x2="0" y2="1"><stop offset="0" stop-color="#d9dbda"/><stop offset=".5" stop-color="#c6c9c8"/><stop offset="1" stop-color="#b3b7b6"/></linearGradient>
+              <linearGradient id="g-face" x2=".5" y2="1"><stop offset="0" stop-color="#c9cccb"/><stop offset=".5" stop-color="#b9bdbb"/><stop offset="1" stop-color="#979c9a"/></linearGradient>
+              <linearGradient id="g-metal" x2=".7" y2="1"><stop offset="0" stop-color="#8e9290"/><stop offset=".35" stop-color="#5f6462"/><stop offset=".6" stop-color="#a7aba9"/><stop offset="1" stop-color="#4b4f4e"/></linearGradient>
+              <linearGradient id="g-pearl" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9cdcc"/></linearGradient>
+              <linearGradient id="g-oval" x2="1"><stop offset="0" stop-color="#8f9593"/><stop offset=".5" stop-color="#747a78"/><stop offset="1" stop-color="#4d5251"/></linearGradient>
+            </defs>
+
+            <path d="M284 138l16 14q6 7 6 20l4 322q-2 32-18 34h-22z" fill="url(#g-side)"/>
+            <path d="M35 5Q15 10 13 42L10 118Q8 206 17 330L29 538Q33 572 64 577H250Q281 572 285 538L297 330Q306 206 304 118L301 42Q299 10 279 5Z" fill="url(#g-body)"/>
+            <path d="M28 236H286L275 532Q271 561 245 564H69Q43 561 39 532Z" fill="url(#g-panel)"/>
+            <path d="M39 532Q43 561 69 564H245Q271 561 275 532" fill="none" stroke="#5c6466" stroke-width="1.200" opacity=".7"/>
+
+            <g fill="none" stroke="#dfe3e2" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="290.500" y="340" width="10" height="26" rx="2" fill="#24282a"/>
+              <path d="M291 373l5 4 5-4M291 380l5 4 5-4"/>
+            </g>
+
+            <path d="M37 4Q22 6 20 28L15 78H299L294 28Q292 6 277 4Z" fill="url(#g-cover)"/>
+            <path d="M40 8H274Q286 9 289 24L290 31H24L25 24Q28 9 40 8Z" fill="#9fb0cb" opacity=".22"/>
+            <path d="M58 6H128L98 34H40Z" fill="#ffffff" opacity=".16"/>
+            <path d="M42 9Q158 4 272 9" fill="none" stroke="#dbe4f2" stroke-width="1.200" opacity=".6"/>
+            <path d="M42 38Q157 33 272 38L284 75H30Z" fill="url(#g-label)"/>
+            <path d="M42 38Q157 33 272 38" fill="none" stroke="#ffffff" stroke-width="1.200"/>
+            <text x="157" y="58" text-anchor="middle" class="pos__brand">transbank<tspan fill="#3f67c9">.</tspan></text>
+            <path d="M104 65.500H210M88 70.500H226" stroke="#6d7371" stroke-width="1.700" stroke-dasharray="7 1.500 3 1.500 10 1.500" opacity=".5"/>
+            <path d="M18 81H296" stroke="#15181a" stroke-width="4"/>
+            <path d="M30 80.500H284" stroke="#b9bfbd" stroke-width="2" stroke-dasharray="1.600 1.600"/>
+
+            <path d="M20 84H294L285 268Q283 289 259 294Q224 299 199 309H115Q90 299 55 294Q31 289 29 268Z" fill="url(#g-face)"/>
+            <path d="M21 85H293" stroke="#eef0ef" stroke-width="1.500"/>
+            <path d="M285 268Q283 289 259 294Q224 299 199 309H115Q90 299 55 294Q31 289 29 268" fill="none" stroke="#e8ebea" stroke-width="1.200" opacity=".75"/>
+
+            <g>
+              <rect x="93" y="94" width="23" height="15" rx="2" fill="#f7f7f5"/><path d="M93 98h23" stroke="#2b4a9b" stroke-width="3"/>
+              <rect x="120" y="94" width="23" height="15" rx="2" fill="#33373a"/><path d="M124 104h9" stroke="#e8c66a" stroke-width="3"/>
+              <rect x="147" y="94" width="23" height="15" rx="2" fill="#c93a52"/><path d="M151 104h15" stroke="#ffffff" stroke-width="1.500"/>
+              <rect x="174" y="94" width="23" height="15" rx="2" fill="#4a9ad0"/><path d="M178 99h9" stroke="#ffffff" stroke-width="1.500"/>
+            </g>
+            <g fill="none" stroke="#33383a" stroke-width="1.700" stroke-linecap="round">
+              <ellipse cx="246" cy="102" rx="19" ry="11"/>
+              <path d="M237 99q2 3 0 6M242 97q3 5 0 10M247 95q4.500 7 0 14M252 93.500q6 8.500 0 17"/>
+            </g>
+
+            <g stroke="#0c0e0f" stroke-width="1.200">
+              <rect x="126" y="296" width="62" height="45" rx="9" fill="url(#g-metal)"/>
+              <rect x="131" y="301" width="52" height="35" rx="7" fill="url(#g-metal)" stroke="#3a3e3d"/>
+              <rect x="142" y="310" width="30" height="16" rx="3" fill="url(#g-pearl)"/>
+            </g>
+            <g fill="#d8dcdb"><circle cx="157" cy="305" r="1.300"/><circle cx="157" cy="331.500" r="1.300"/><circle cx="136.500" cy="318" r="1.300"/><circle cx="177.500" cy="318" r="1.300"/></g>
+            <g fill="url(#g-oval)" stroke="#0c0e0f" stroke-width="1.200">
+              <rect x="62" y="303" width="17" height="29" rx="8.500" transform="rotate(4 70 317)"/>
+              <rect x="95" y="309" width="17" height="29" rx="8.500" transform="rotate(3 103 323)"/>
+              <rect x="202" y="309" width="17" height="29" rx="8.500" transform="rotate(-3 210 323)"/>
+              <rect x="235" y="303" width="17" height="29" rx="8.500" transform="rotate(-4 243 317)"/>
+            </g>
+          </svg>
+          <div class="screen" id="screen" role="img"></div>
+          <div class="pos__pad">
+            <div class="pos__keys" id="keys"></div>
+            <div class="dock" id="dock" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="receipt" role="group" aria-label="Cuenta de la mesa">
+        <svg class="receipt__filter" aria-hidden="true" focusable="false">
+          <filter id="ink" x="-2%" y="-2%" width="104%" height="104%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="grain"/>
+            <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.1" result="rough"/>
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.75" result="wear"/>
+            <feComposite in="rough" in2="wear" operator="in"/>
+          </filter>
+        </svg>
+        <div class="receipt__paper"><div class="receipt__ink" id="receipt"></div></div>
+      </div>
+    </section>
+
+    <section class="process" id="proceso">
+      <div class="container">
+        <h2 class="process__title">Cómo se hizo</h2>
+        <dl class="team">
+          <div><dt>Mi parte</dt><dd>Investigación, flujo, pruebas y entrega a desarrollo</dd></div>
+          <div><dt>Equipo de diseño</dt><dd>Un UX y un UI conmigo</dd></div>
+          <div><dt>Célula Verifone</dt><dd>PO, scrum master, desarrollo y QA</dd></div>
+          <div><dt>Duración</dt><dd>4 meses</dd></div>
+        </dl>
+
+        <div class="story">
+          <nav class="index" id="index" aria-label="Pasos del proyecto">
+            <p class="index__now" id="index-now" aria-hidden="true"></p>
+            <ol class="index__list">
+              <li><a class="index__link" href="#investigar"><span>Investigar</span></a></li>
+              <li><a class="index__link" href="#definir"><span>Definir</span></a></li>
+              <li><a class="index__link" href="#disenar"><span>Diseñar y probar</span></a></li>
+              <li><a class="index__link" href="#entregar"><span>Entregar</span></a></li>
+              <li><a class="index__link" href="#resultado"><span>Resultado</span></a></li>
+            </ol>
+          </nav>
+          <div class="story__body">
+        <article class="chapter" id="investigar" data-step="Investigar">
+            <h3 class="chapter__title">Fui a los restaurantes a la hora de almuerzo</h3>
+            <p class="chapter__with">Con administradores, garzones, cajeros y clientes</p>
+            <p>Visité 5 comercios de la Región Metropolitana, lunes y viernes entre las 12:00 y las 15:00, e hice 5 entrevistas en profundidad. Dividir una cuenta podía retener el terminal en una mesa hasta 15 minutos.</p>
+            <blockquote class="voice">
+              <p>Hay muchos errores al procesar pagos divididos, y a veces se pierden propinas o falta plata al cerrar el turno.</p>
+              <footer>Miguel, 35 años, garzón y cajero</footer>
+            </blockquote>
+            <p>Con eso mapeé la visita completa en 10 etapas, desde que el grupo llega hasta que se va. Aparecieron cinco dudas, y cada una terminó resuelta en el POS.</p>
+            <table class="pairs">
+              <thead><tr><th scope="col">La duda en la mesa</th><th scope="col">La respuesta en el POS</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">¿Se puede dividir la cuenta?</th><td><span class="lcd">5. DIVISION DE CUENTA</span></td></tr>
+                <tr><th scope="row">¿Puedo pagar solo lo mío?</th><td><span class="lcd">2. MONTOS ESPECIFICOS</span></td></tr>
+                <tr><th scope="row">¿Cuánto falta?</th><td><span class="lcd">RESTANTE: $60.000</span></td></tr>
+                <tr><th scope="row">¿Cuánto es mi propina?</th><td><span class="lcd">2. 10% - $4.000</span></td></tr>
+                <tr><th scope="row">¿Quién va ahora?</th><td><span class="lcd lcd--bar">PAGO 2 DE 4</span></td></tr>
+              </tbody>
+            </table>
+        </article>
+
+        <article class="chapter" id="definir" data-step="Definir">
+            <h3 class="chapter__title">¿Y si la última tarjeta no tiene fondos?</h3>
+            <p class="chapter__with">Con el PO, desarrollo, QA y el PM de pagos presenciales</p>
+            <p>Fue lo más discutido del proyecto. En montos específicos, el último paga lo que resta. Si su tarjeta se rechaza, los demás ya pagaron y la cuenta queda abierta. Revisé ese y los otros casos de borde uno por uno con desarrollo y QA.</p>
+            <ol class="strip">
+              <li><div class="plate" aria-hidden="true"><div class="screen" data-screen="last"></div></div><p>El último paga los $44.000 que restan.</p></li>
+              <li><div class="plate" aria-hidden="true"><div class="screen" data-screen="rejected"></div></div><p>La tarjeta se rechaza. El POS avisa y pide continuar.</p></li>
+              <li><div class="plate" aria-hidden="true"><div class="screen" data-screen="other"></div></div><p>Mismo pago, mismo monto, con otro medio. La mesa no empieza de cero.</p></li>
+            </ol>
+        </article>
+
+        <article class="chapter" id="disenar" data-step="Diseñar y probar">
+            <h3 class="chapter__title">Que se sintiera como el POS de siempre</h3>
+            <p class="chapter__with">Con el equipo de diseño y usuarios, en grupos de 8</p>
+            <p>Hicimos pruebas en vivo con prototipos de Figma, y cambiaron dos cosas: las palabras clave, y los pasos, que se acercaron al flujo que los garzones ya conocían.</p>
+            <table class="pairs">
+              <thead><tr><th scope="col">Palabra elegida</th><th scope="col">Descartada</th><th scope="col">Efectividad</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Iguales</th><td><s>Similares</s></td><td>90%</td></tr>
+                <tr><th scope="row">Específicos</th><td><s>Parecidos</s></td><td>90%</td></tr>
+              </tbody>
+            </table>
+            <div class="limit">
+              <figure class="ruler" aria-label="Pantalla de 21 caracteres de ancho por 6 líneas de alto">
+                <span class="ruler__x">21 caracteres</span>
+                <span class="ruler__y">6 líneas</span>
+                <div class="plate" aria-hidden="true"><div class="screen" data-screen="limit"></div></div>
+              </figure>
+              <div>
+                <h4 class="limit__title">Todo tenía que caber aquí</h4>
+                <p>Podíamos pedir una excepción técnica para tener más espacio. Preferí diseñar dentro del límite: quedó más simple de usar y más rápido de implementar.</p>
+              </div>
+            </div>
+        </article>
+
+        <article class="chapter" id="entregar" data-step="Entregar">
+            <h3 class="chapter__title">50 pantallas para una cuenta de tres pagos</h3>
+            <p class="chapter__with">Con desarrollo y QA de la célula Verifone</p>
+            <p>Lo que se ve es corto. Lo que recibió desarrollo incluye cada camino que puede tomar un pago, también los que salen mal. Cada cuadro es una pantalla del flujo.</p>
+            <div class="map">
+              <ol class="map__rows">
+                <li class="map__row"><span class="map__label">Pago 1<b>21</b></span><span class="map__tiles" aria-hidden="true"><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile tile--no"></i><i class="tile tile--no"></i><i class="tile"></i><i class="tile"></i><i class="tile tile--alt"></i><i class="tile"></i><i class="tile"></i></span></li>
+                <li class="map__row"><span class="map__label">Pago 2<b>16</b></span><span class="map__tiles" aria-hidden="true"><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile tile--no"></i><i class="tile tile--no"></i><i class="tile"></i><i class="tile"></i><i class="tile tile--alt"></i><i class="tile"></i><i class="tile"></i></span></li>
+                <li class="map__row"><span class="map__label">Pago 3<b>13</b></span><span class="map__tiles" aria-hidden="true"><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile tile--alt"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile tile--alt"></i><i class="tile"></i><i class="tile"></i></span></li>
+              </ol>
+              <ul class="map__key">
+                <li><i class="tile" aria-hidden="true"></i><div><b>Camino normal</b> Monto, propina, tarjeta, clave, autorización y comprobantes.</div></li>
+                <li><i class="tile tile--no" aria-hidden="true"></i><div><b>Pago rechazado</b> El equipo vuelve al garzón y se puede continuar.</div></li>
+                <li><i class="tile tile--alt" aria-hidden="true"></i><div><b>Alternativas</b> Pago sin contacto u otro medio de pago, sin salir de la cuenta.</div></li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="../media/division.png" target="_blank" rel="noopener">Ver el flujo original completo</a>
+        </article>
+
+        <article class="chapter" id="resultado" data-step="Resultado">
+            <h3 class="chapter__title">El NPS subió de 4 a 9</h3>
+            <p class="chapter__with">Piloto en 100 comercios, a cargo de la dirección de pagos presenciales de Transbank</p>
+            <table class="pairs">
+              <thead><tr><th scope="col">Qué cambió</th><th scope="col">Por qué</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">20% más rotación de mesas</th><td>El POS dejó de quedar retenido en una sola.</td></tr>
+                <tr><th scope="row">Cero descuadres de caja</th><td>El terminal saca el cálculo y muestra el saldo.</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Cifras referenciales del piloto. El detalle es confidencial de Transbank.</p>
+            <blockquote class="voice">
+              <p>...resultados comprobables en NPS y satisfacción de clientes.</p>
+              <footer>Rodrigo Krebs, sobre las iniciativas en que trabajamos juntos. <a href="https://www.linkedin.com/in/francisco-orellana-v/details/recommendations/" target="_blank" rel="noopener">Ver recomendación en LinkedIn</a></footer>
+            </blockquote>
+        </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
     <nav class="breadcrumb-nav case-nav" aria-label="Navegación entre casos">
         <div class="container">
             <div class="case-nav-track">
-                <a href="../html/delcocar.html" class="case-nav-prev" aria-label="Caso anterior: Sitio web de Delcocar">
+                <a href="delcocar.html" class="case-nav-prev" aria-label="Caso anterior: Sitio web de Delcocar">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
                     <span class="case-nav-label">Sitio web de Delcocar</span>
                 </a>
                 <span class="case-nav-identity">Caso 2 de 6</span>
-                <a href="../html/ecosistemas.html" class="case-nav-next" aria-label="Caso siguiente: Ecosistema POS">
+                <a href="ecosistemas.html" class="case-nav-next" aria-label="Caso siguiente: Ecosistema POS">
                     <span class="case-nav-label">Ecosistema POS</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
@@ -55,963 +276,12 @@
         </div>
     </nav>
 
-    <main>
-        <section class="project-detail-hero">
-            <div class="container">
-                <div class="project-tags">
-                    <span class="tag tag-primary">Transbank</span>
-                    <span class="tag tag-secondary">Fintech</span>
-                </div>
-
-                <div class="project-header">
-                    <h1>Pago en Restaurantes</h1>
-                    <p class="project-subtitle">Transformación del flujo de cuentas compartidas en terminales POS para eliminar errores de cálculo y agilizar la rotación de mesas.</p>
-                </div>
-                <p class="case-role">Lideré el proceso completo — desde la investigación en terreno hasta el handoff técnico. Tomé las decisiones de arquitectura de la solución y facilité la alineación con el equipo de desarrollo de Transbank mediante workshops y pre-planning con stakeholders.</p>
-                <div class="project-meta-grid">
-                    <div class="project-meta-item">
-                        <div class="icon-box">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                        </div>
-                        <span>DURACIÓN</span>
-                        <p>4 meses</p>
-                    </div>
-
-                    <div class="project-meta-item">
-                        <div class="icon-box">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-                        </div>
-                        <span>METODOLOGÍA</span>
-                        <p>Dual Track Agile, Doble Diamante</p>
-                    </div>
-
-                    <div class="project-meta-item">
-                        <div class="icon-box">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
-                        </div>
-                        <span>HERRAMIENTAS</span>
-                        <p>Figma, Miro, Jira, FigJam</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-wrapper border-top">
-            <div class="section-content">
-
-                <div class="container">
-                    <div class="process-header">
-                        <span class="eyebrow">Métricas del proyecto</span>
-                        <h2 class="feature-title">Objetivos</h2>
-                    </div>
-
-                    <div class="metrics-grid mt-60">
-                        <div class="metric-card">
-                            <span class="metric-value">-40%</span>
-                            <h3 class="metric-label">Tiempo de Operación</h3>
-                            <p class="metric-description">Reducción drástica del tiempo operativo del personal gestionando pagos.</p>
-                        </div>
-                        <div class="metric-card">
-                            <span class="metric-value">NPS 4→9</span>
-                            <h3 class="metric-label">Satisfacción</h3>
-                            <p class="metric-description">Incremento de NPS 4 a NPS 9 tras la implementación de la nueva funcionalidad.</p>
-                        </div>
-                        <div class="metric-card">
-                            <span class="metric-value">+20%</span>
-                            <h3 class="metric-label">Rotación</h3>
-                            <p class="metric-description">Optimización del cierre de cuentas en horas críticas de alta transaccionalidad.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-wrapper border-top">
-            <div class="container">
-                <div class="problem-statement">
-                    <div class="process-header">
-                        <span class="eyebrow">EL DESAFÍO</span>
-                        <h2 class="feature-title">Modernizando el caos de las cuentas compartidas</h2>
-
-                    </div>
-
-
-                    <div class="two-columns-grid mt-60">
-                        <div class="col-text">
-                            <h3>EL PROBLEMA</h3>
-                            <p>El flujo lineal de los terminales ignoraba la dinámica de los pagos grupales. Esto obligaba al personal a actuar como contadores manuales, generando errores críticos de caja, lentitud en la rotación de mesas y fricción con
-                                el cliente final.</p>
-                        </div>
-                        <div class="col-text">
-                            <h3>EL OBJETIVO</h3>
-                            <p>Transformar un hardware rígido en una herramienta ágil. Buscamos <strong>eliminar la fricción contable</strong> para elevar el NPS del comercio y blindar la preferencia de Transbank en un mercado gastronómico cada vez más exigente.</p>
-                        </div>
-                    </div>
-
-                    <div class="data-box mt-40">
-                        <strong>Hipótesis central:</strong> Si automatizamos la partición de saldos mediante una arquitectura intuitiva, reduciremos el tiempo operativo en un 40% y eliminaremos el 100% de los errores manuales que hoy afectan los ingresos
-                        del Comercio.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-wrapper process-intro">
-            <div class="container">
-                <div class="process-header">
-                    <span class="eyebrow">Metodología de Trabajo</span>
-                    <h3>Un enfoque basado en datos y validación constante</h3>
-                    <p class="section-description">
-                        Dividí este proyecto en 4 etapas clave para asegurar que la solución no solo fuera intuitiva, sino funcional y escalable para el ecosistema de pagos.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <nav class="project-progress-nav" aria-label="Etapas del caso">
-            <div class="progress-bar-fill" id="case-progress-fill"></div>
-            <div class="container">
-                <div class="chapter-stepper">
-                    <a href="#cap1" class="chapter-step" data-cap="cap1">01. Discovery</a>
-                    <a href="#cap2" class="chapter-step" data-cap="cap2">02. Estrategia</a>
-                    <a href="#cap3" class="chapter-step" data-cap="cap3">03. Diseño</a>
-                    <a href="#cap4" class="chapter-step" data-cap="cap4">04. Validación</a>
-                </div>
-            </div>
-        </nav>
-
-        <section id="cap1" class="section-wrapper">
-            <div class="container">
-                <div class="process-header">
-                    <span class="stage-tag">ETAPA 01: DISCOVERY</span>
-                    <h2 class="feature-title">Anatomía de la fricción: <br>El costo de los pagos divididos</h2>
-
-                </div>
-                <div class="two-columns-grid">
-                    <div class="col-text">
-                        <p>Los terminales POS obligaban a flujos lineales que ignoraban los pagos grupales — un bloqueo operativo que inmovilizaba el hardware en los momentos de mayor demanda.</p>
-
-                        <div class="pillars-grid">
-                            <div class="highlight-list">
-                                <strong>Inmersión en el Ecosistema</strong>
-                                <p>Realizamos una investigación cualitativa multifactor para entender el proceso de pago desde todas las perspectivas: la operativa del local, la administración de la caja y la experiencia del comensal.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-text">
-                        <article class="hypo-item">
-                            <span class="eyebrow">Ficha de Campo</span>
-                            <div class="card-body-metrics">
-                                <p><strong>Perfiles:</strong> Administradores, Garzones, Cajeros y Clientes.</p>
-                                <p><strong>Muestra:</strong> 5 entrevistas en profundidad + Visita a 5 comercios (RM).</p>
-                                <p><strong>Contexto:</strong> 12:00 a 15:00 hrs durante días de alta rotación (Lunes y Viernes).</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="stat-row mt-60">
-                    <div class="stat-item"><span class="stat-value">5</span><span class="stat-label">Entrevistas en profundidad</span></div>
-                    <div class="stat-item"><span class="stat-value">5</span><span class="stat-label">Comercios visitados (RM)</span></div>
-                    <div class="stat-item"><span class="stat-value">4</span><span class="stat-label">Perfiles de usuario</span></div>
-                    <div class="stat-item"><span class="stat-value">15 min</span><span class="stat-label">Cuello de botella por mesa</span></div>
-                </div>
-
-                <div class="question-container">
-                    <div class="quote-icon">“</div>
-                    <p class="question-text">
-                        “Hay muchos errores al procesar pagos divididos, y a veces se pierden propinas o falta plata al cerrar el turno”
-                    </p>
-                    <p class="user-info">
-                        Miguel, 35 años, Garzón y Cajero
-                    </p>
-                </div>
-
-                <div class="guerrilla-box mt-60">
-                    <div class="process-header">
-
-                        <h3 class="feature-title">Principales Insight</h3>
-
-                    </div>
-                    <div class="hypothesis-grid">
-                        <article class="hypo-item">
-                            <span class="card-icon">🛠️</span>
-                            <h4>Carga Cognitiva Extrema</h4>
-                            <p>El garzón debe realizar cálculos mentales bajo presión, lo que eleva el riesgo de errores en la cuenta final.</p>
-                        </article>
-
-                        <article class="hypo-item">
-                            <span class="card-icon">💡</span>
-                            <h4>El "Cuello de Botella"</h4>
-                            <p>La división de cuentas en mesas grandes (6+ personas) detiene la rotación del servicio por hasta 15 minutos.</p>
-                        </article>
-
-                        <article class="hypo-item">
-                            <span class="card-icon">⚙️</span>
-                            <h4>Brecha Tecnológica</h4>
-                            <p>El terminal POS actual actúa como un obstáculo, al no tener una interfaz nativa que soporte pagos parciales de forma ágil.</p>
-                        </article>
-
-                        <article class="hypo-item">
-                            <span class="card-icon">🤔</span>
-                            <h4>Invisibilidad del Proceso</h4>
-                            <p>El cliente experimenta ansiedad al no tener un desglose claro de "quién ha pagado qué" durante el proceso.</p>
-                        </article>
-
-                        <article class="hypo-item">
-                            <span class="card-icon">💳</span>
-                            <h4>Descuadre Operativo</h4>
-                            <p>La falta de sincronización entre el ticket físico y el registro digital genera fugas de dinero al cierre del turno.</p>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="two-columns-grid mt-60">
-                    <div class="col-text">
-                        <div class="process-header">
-                            <span class="eyebrow">CUSTOMER</span>
-                            <h3 class="feature-title">Journey Map</h3>
-                            <p class="section-description">
-                                Mapeo detallado de la experiencia de pago actual en restaurantes para identificar fricciones operativas y de UX.
-                            </p>
-
-                            <div class="pillars-grid mt-40">
-                                <div class="highlight-list">
-                                    <strong>Métrica del Flujo</strong>
-                                    <p>Análisis estructurado en 10 etapas clave, desde la llegada hasta el cierre de la transacción.</p>
-                                </div>
-                            </div>
-                            <div class="pillars-grid mt-40">
-                                <div class="highlight-list">
-                                    <strong>Picos de Fricción</strong>
-                                    <p>Puntos críticos en División de Cuenta (tensión mutua) y el Pago (incertidumbre por retrasos).</p>
-                                </div>
-                            </div>
-
-                            <div class="pillars-grid mt-40">
-                                <div class="highlight-list">
-                                    <strong>Oportunidad UX</strong>
-                                    <p>Interfaz POS con visualización en tiempo real del saldo restante durante pagos parciales.</p>
-                                </div>
-                            </div>
-                        </div>
-
-
-                    </div>
-
-                    <div class="image-zoom-trigger">
-                        <img src="../media/jm.png" alt="Customer Journey Map - Experiencia de Pago" class="img-fluid js-zoomable">
-                        <div class="zoom-hint">Click para expandir</div>
-                    </div>
-
-                    <div id="lightbox-overlay" class="lightbox">
-                        <img id="lightbox-img" src="" alt="Zoom">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-wrapper border-top">
-            <div class="container">
-                <div class="process-header">
-
-                    <h3 class="feature-title">Hipótesis de Campo</h3>
-
-                </div>
-
-                <div class="two-columns-grid">
-                    <div class="col-text">
-                        <h4>Fricción en el Servicio y Experiencia</h4>
-                        <div class="pillars-grid">
-                            <div class="highlight-list">
-                                <strong>Negociación de montos</strong>
-                                <p>El acuerdo de pagos entre comensales genera un cuello de botella crítico en el flujo del local.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Incertidumbre y roce</strong>
-                                <p>La revisión manual de montos genera desconfianza entre el personal y los clientes.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Sincronización</strong>
-                                <p>Existe una brecha crítica entre el monto ingresado en el POS y la voluntad real de pago.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-text">
-                        <h4>Impacto en la Eficiencia Operativa</h4>
-                        <div class="pillars-grid">
-                            <div class="highlight-list">
-                                <strong>Tiempos de ejecución</strong>
-                                <p>Retrasos significativos en el cálculo, ingreso de datos y procesamiento de pagos.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Carga del staff</strong>
-                                <p>El tiempo del garzón se consume en tareas administrativas, afectando la rotación de mesas.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Cierre de jornada</strong>
-                                <p>Dificultad para cuadrar ingresos debido a errores manuales durante el turno.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Inmovilización de hardware</strong>
-                                <p>El uso prolongado de un dispositivo por mesa reduce la capacidad operativa total.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <script>
-            lucide.createIcons();
-        </script>
-        <!-- CAPÍTULO 02: ESTRATEGIA -->
-        <section id="cap2" class="section-wrapper border-top">
-            <div class="container">
-                <div class="process-header">
-                    <span class="stage-tag">ETAPA 02: ESTRATEGIA</span>
-                    <h2 class="feature-title">Arquitectura de Transacción: <br> Del cálculo manual a la lógica automatizada</h2>
-                </div>
-                <div class="two-columns-grid">
-                    <div class="col-text">
-                        <p>Análisis de los datos recopilados para identificar patrones y problemas comunes. Los hallazgos fueron clave para definir el <strong>problema central:</strong> La necesidad de un proceso de pago dividido con un POS que fuera intuitivo, rápido
-                            y sin errores.</p>
-                        <div class="pillars-grid mt-40">
-                            <div class="highlight-list">
-                                <strong>KPIs de Estrategia</strong>
-                                <p>Reducción de tiempos de ocupación del terminal.</p>
-                                <p>Eliminación del 100% de errores en cierres de caja.</p>
-
-                            </div>
-                            <div class="pillars-grid mt-40">
-                                <div class="highlight-list">
-                                    <strong>Viabilidad Técnica</strong>
-                                    <p>Definimos el alcance según las limitaciones de hardware del terminal POS para asegurar una respuesta fluida en cobros simultáneos.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-visual">
-                        <div class="strategy-diagram">
-                            <svg class="strategy-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 256" aria-label="Diagrama de decisión del algoritmo de cobro">
-                              <defs>
-                                <marker id="arr-n" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
-                                  <polygon class="svg-arrow" points="0 0,8 3.5,0 7"/>
-                                </marker>
-                              </defs>
-                              <!-- TOP BOX -->
-                              <rect class="svg-box" x="104" y="18" width="172" height="44" rx="8"/>
-                              <text class="svg-muted" x="190" y="36" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="0.12em">INPUT</text>
-                              <text class="svg-text" x="190" y="53" text-anchor="middle" font-size="11" font-weight="700">MONTO TOTAL DE MESA</text>
-                              <!-- Conector vertical -->
-                              <line class="svg-line" x1="190" y1="62" x2="190" y2="88" marker-end="url(#arr-n)"/>
-                              <!-- DIAMOND -->
-                              <polygon class="svg-diamond" points="190,90 236,116 190,142 144,116"/>
-                              <text class="svg-soft" x="190" y="112" text-anchor="middle" font-size="9.5" font-weight="600">TIPO DE</text>
-                              <text class="svg-soft" x="190" y="126" text-anchor="middle" font-size="9.5" font-weight="600">COBRO</text>
-                              <!-- Rama izquierda -->
-                              <line class="svg-line" x1="145" y1="116" x2="84" y2="162" marker-end="url(#arr-n)"/>
-                              <text class="svg-soft" x="76" y="130" text-anchor="middle" font-size="11" font-weight="700">45%</text>
-                              <!-- Rama derecha -->
-                              <line class="svg-line" x1="235" y1="116" x2="296" y2="162" marker-end="url(#arr-n)"/>
-                              <text class="svg-soft" x="304" y="130" text-anchor="middle" font-size="11" font-weight="700">54%</text>
-                              <!-- CAJA IGUALES -->
-                              <rect class="svg-node" x="14" y="164" width="140" height="68" rx="8"/>
-                              <text class="svg-muted" x="84" y="186" text-anchor="middle" font-size="8.5" font-weight="600" letter-spacing="0.12em">MODO A</text>
-                              <text class="svg-text" x="84" y="204" text-anchor="middle" font-size="14" font-weight="700">Iguales</text>
-                              <text class="svg-muted" x="84" y="222" text-anchor="middle" font-size="9">División equitativa</text>
-                              <!-- CAJA ESPECÍFICOS -->
-                              <rect class="svg-node" x="226" y="164" width="140" height="68" rx="8"/>
-                              <text class="svg-muted" x="296" y="186" text-anchor="middle" font-size="8.5" font-weight="600" letter-spacing="0.12em">MODO B</text>
-                              <text class="svg-text" x="296" y="204" text-anchor="middle" font-size="14" font-weight="700">Específicos</text>
-                              <text class="svg-muted" x="296" y="222" text-anchor="middle" font-size="9">Monto variable</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-wrapper border-top">
-            <div class="container">
-                <div class="process-header">
-
-                    <h3 class="feature-title">Hallazgos: Radiografía del Problema</h3>
-
-                </div>
-
-
-                <div class="two-columns-grid">
-                    <div class="col-text">
-                        <h4>Fricción Operativa y Carga Cognitiva</h4>
-                        <div class="pillars-grid">
-                            <div class="highlight-list">
-                                <strong>Cálculo y entrada manual</strong>
-                                <p>Validamos que el sistema obliga a ingresar cada transacción desde cero. Esto genera errores recurrentes al intentar calcular manualmente la diferencia entre el monto restante y lo procesado.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Bloqueo de recursos</strong>
-                                <p>Confirmamos que tanto el personal como el hardware quedan inmovilizados en una sola mesa hasta completar la totalidad de los pagos, impactando la atención de otros sectores.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Complejidad en escala</strong>
-                                <p>El proceso colapsa en grupos de 10+ personas, llevando a locales a rechazar pagos divididos en alta demanda para no afectar la operación general.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-text">
-                        <h4>Experiencia y comportamiento del Cliente</h4>
-                        <div class="pillars-grid">
-                            <div class="highlight-list">
-                                <strong>Preferencia del usuario</strong>
-                                <p>Existe una tendencia dominante hacia pagos divididos, forzando al staff a condicionar la atención consultando el método de pago antes de iniciar el servicio.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Vulnerabilidad y fraude</strong>
-                                <p>Detectamos intentos de engaño usando comprobantes antiguos para simular pagos, aprovechando el caos que genera el procesamiento manual de múltiples cuentas.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="guerrilla-box mt-60">
-                    <div class="process-header">
-
-                        <h3 class="feature-title">Pilares del Diseño</h3>
-
-                    </div>
-
-
-                    <div class="hypothesis-grid">
-                        <article class="hypo-item">
-                            <span class="card-icon">🛠️</span>
-
-                            <h4>Funcionalidades</h4>
-                            <p>Automatizamos la gestión de cuentas divididas tras detectar el caos del cálculo manual, entregando control total al usuario directamente en el dispositivo.</p>
-                        </article>
-
-                        <article class="hypo-item">
-                            <span class="card-icon">🕹</span>
-                            <h4>Usabilidad</h4>
-                            <p>Priorizamos una interfaz informativa que reduce la carga cognitiva del staff, visualizando saldos en tiempo real durante todo el flujo de pago.</p>
-                        </article>
-
-                        <article class="hypo-item">
-                            <span class="card-icon">🔦</span>
-                            <h4>Validación Devs QA</h4>
-                            <p>Identificamos limitaciones técnicas del POS para asegurar la factibilidad del proyecto y la viabilidad de cobros simultáneos, a través de workshops técnicos con los equipos de desarrollo y QA de Transbank.</p>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="question-container">
-                    <div class="quote-icon">“</div>
-                    <p class="question-text">
-                        ¿Cómo podríamos digitalizar la división de cuentas para eliminar el cálculo manual y reducir los tiempos de espera en hora punta?
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-wrapper border-top">
-            <div class="container">
-                <div class="process-header">
-
-                    <h3 class="feature-title">Arquitectura de Información</h3>
-                    <p class="section-description">
-                        Diseñamos un flujo lógico que elimina la carga cognitiva del equipo, automatizando el cálculo de saldos y permitiendo una transición fluida entre diferentes métodos de pago. Nuestra arquitectura resuelve la fragmentación de la cuenta, asegurando que cada
-                        transacción parcial actualice el estado global de la mesa en tiempo real para evitar descuadres operativos.
-                    </p>
-                </div>
-
-
-                <div class="architecture-carousel">
-                    <div class="carousel-track">
-                        <div class="flow-slide">
-                            <div class="slide-content">
-                                <div class="step-badge">01</div>
-                                <h4>Ingreso</h4>
-                                <p>Selección de mesa y visualización de deuda total desde el panel principal del terminal POS.</p>
-                            </div>
-                            <div class="visual-container">
-                                <img src="../media/pantalla-01.png" alt="POS — Selección de mesa" class="img-fluid" loading="lazy">
-                            </div>
-                        </div>
-
-                        <div class="flow-slide">
-                            <div class="slide-content">
-                                <div class="step-badge">02</div>
-                                <h4>Partición</h4>
-                                <p>Definición de rutas: División por montos iguales, específicos o por ítems de consumo.</p>
-                            </div>
-                            <div class="visual-container">
-                                <img src="../media/pantalla-02.png" alt="POS — Selección de modo de cobro" class="img-fluid" loading="lazy">
-                            </div>
-                        </div>
-
-                        <div class="flow-slide">
-                            <div class="slide-content">
-                                <div class="step-badge">03</div>
-                                <h4>Liquidación</h4>
-                                <p>Gestión dinámica de saldos y pagos parciales</p>
-                            </div>
-                            <div class="visual-container">
-                                <img src="../media/pantalla-03.png" alt="POS — Liquidación de saldos" class="img-fluid" loading="lazy">
-                            </div>
-                        </div>
-
-                        <div class="flow-slide">
-                            <div class="slide-content">
-                                <div class="step-badge">04</div>
-                                <h4>Cierre</h4>
-                                <p>Emisión de comprobantes y liberación de mesa.</p>
-                            </div>
-                            <div class="visual-container">
-                                <img src="../media/pantalla-04.png" alt="POS — Cierre y emisión de comprobante" class="img-fluid" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="carousel-dots">
-                        <span class="dot active"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                    </div>
-                    <button class="prev-btn carousel-arrow" aria-label="Anterior">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-                    </button>
-                    <button class="next-btn carousel-arrow" aria-label="Siguiente">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <section id="cap3" class="section-wrapper border-top">
-            <div class="container">
-                <div class="process-header">
-                    <span class="stage-tag">ETAPA 03: DISEÑO DE INTERACCIÓN</span>
-                    <h2 class="feature-title">Interfaz de alta precisión transaccional</h2>
-                </div>
-
-                <div class="data-box mt-40">
-                    <p><em>Decisión clave: el hardware limitaba a 21 caracteres por línea y 6 líneas por vista. Podíamos ignorar esa restricción y pedir una excepción técnica, o diseñar dentro de ella. Elegí diseñar dentro — eso obligó a una solución más limpia y más rápida de implementar.</em></p>
-                </div>
-
-                <div class="two-columns-grid mt-60">
-                    <div class="col-text">
-                        <p>Transformamos los hallazgos en una solución de alta fidelidad mediante un proceso iterativo. Refinamos la arquitectura del POS para resolver la complejidad de los pagos divididos, mitigando errores de cálculo y garantizando flujos
-                            intuitivos para el personal en entornos de alta demanda.</p>
-                        <div class="highlight-list mt-40">
-                            <strong>La solución matemática</strong>
-                            <p>Automatización del cobro mediante dos lógicas que cubren el 99% de los casos: el pago por ítems específicos (54%) y la división equitativa automática (45%).</p>
-                        </div>
-
-                        <div class="highlight-list mt-40">
-                            <strong>Restricciones del Sistema</strong>
-                            <p>Arquitectura de información adaptada a la limitación física del terminal: un máximo de 21 caracteres por línea y 6 líneas operativas por vista.</p>
-                        </div>
-                    </div>
-
-                    <div class="visual-container glass-effect" style="max-width: 300px; width: 100%; margin: 0 auto;">
-                        <img src="../media/posdivision.png" alt="Alineación estratégica y Value Stream" class="img-fluid" style="width: 100%; height: auto; display: block; border-radius: 8px;">
-
-                        <p class="section-description" style="margin-top: 16px; text-align: center; font-size: 0.85rem; opacity: 0.8;">
-                            POS Nativo con División de Cuentas
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-wrapper border-top">
-            <div class="container">
-                <div class="process-header">
-
-                    <h3 class="feature-title">La Solución Matemática</h3>
-                    <p class="section-description">Optimizamos el algoritmo de cobro basándonos en patrones reales de consumo. La interfaz se adapta a la naturaleza social del pago para eliminar fricciones innecesarias.</p>
-                </div>
-
-
-
-
-                <div class="two-columns-grid mt-60">
-                    <div class="col-text">
-                        <article class="hypo-item">
-                            <div class="card-header">
-                                <div class="icon-box-hypo">
-                                    <i data-lucide="calculator"></i>
-                                </div>
-                                <div class="project-meta-item">
-                                    <span>Escenario A</span>
-                                </div>
-                            </div>
-
-                            <h3>Consumo Específico</h3>
-                            <p>Identificamos que gran parte de los usuarios prefiere pagar exactamente lo que consumió. El sistema permite ingresar montos fijos sin reiniciar el flujo.</p>
-
-                            <div class="qa-box">
-                                <div class="metric-value">54%</div>
-                                <p>Pago por ítem individual o monto manual.</p>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-text">
-                        <article class="hypo-item">
-                            <div class="card-header">
-                                <div class="icon-box-hypo">
-                                    <i data-lucide="users-2"></i>
-                                </div>
-                                <div class="project-meta-item">
-                                    <span>Escenario B</span>
-                                </div>
-                            </div>
-
-                            <h3>División Equitativa</h3>
-                            <p>Para mesas grandes con consumo compartido, el algoritmo calcula automáticamente partes iguales, reduciendo el tiempo de procesamiento en el terminal en un 70%.</p>
-
-                            <div class="qa-box">
-                                <div class="metric-value">45%</div>
-                                <p> División de cuenta total por número de comensales.</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="question-container">
-                    <div class="quote-icon">“</div>
-                    <p class="question-text">
-                        El 99% de las transacciones se resuelven bajo estas dos lógicas. Ignorar esta mayoría era el origen del cuello de botella operativo.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-wrapper border-top">
-            <div class="container">
-                <div class="two-columns-grid">
-                    <div class="col-text">
-                        <div class="process-header">
-
-                            <h3 class="feature-title">Restricción de Diseño</h3>
-                            <p class="section-description">La interfaz fue condicionada por las capacidades físicas del terminal POS, priorizando la legibilidad en pantallas de bajo contraste.</p>
-                        </div>
-
-                    </div>
-
-                    <div class="col-text">
-                        <div class="pillars-grid">
-                            <div class="highlight-list">
-                                <strong>Límite de Caracteres</strong>
-                                <p>Restricción física de máximo 21 caracteres por línea y un total de 6 líneas por vista operativa.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Consistencia de Sistema</strong>
-                                <p>Uso mandatorio del término "MONTO" para mantener la coherencia con el lenguaje transaccional del ecosistema.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pos-constraint mt-60">
-                    <div class="process-header">
-                        <span class="eyebrow">Constraint visual</span>
-                        <h4 class="feature-title">El lienzo: 21 caracteres × 6 líneas visibles</h4>
-                    </div>
-                    <div class="pos-screen-wrap mt-40">
-                        <div class="pos-terminal">
-                            <div class="pos-terminal-header">
-                                <span class="pos-t-label">Verifone 675 — 320×280 px · monocromático</span>
-                            </div>
-                            <div class="pos-screen">
-                                <div class="pos-line pos-line--header">PAGO 1 DE 4</div>
-                                <div class="pos-line">INGRESE MONTO</div>
-                                <div class="pos-line">$2.500</div>
-                                <div class="pos-line">RESTANTE: $97.500</div>
-                                <div class="pos-line">¿CONTINUAR PAGO?</div>
-                                <div class="pos-line pos-line--cta">ROJO-NO  VERDE-SI</div>
-                            </div>
-                        </div>
-                        <p class="pos-caption">Cada pantalla usa exactamente este espacio — la solución se diseñó dentro de la restricción, no pidiendo excepciones al equipo técnico.</p>
-                    </div>
-                </div>
-
-                <div class="mt-60">
-                    <div class="process-header">
-
-                        <h3 class="feature-title">A/B Testing</h3>
-                        <p class="section-description">Realizamos iteraciones con 8 usuarios por grupo focal para validar la velocidad de reconocimiento de los nuevos comandos.</p>
-                    </div>
-
-
-                    <div class="two-columns-grid mt-60">
-                        <article class="hypo-item">
-                            <div class="card-header">
-                                <div class="project-meta-item"><span>Iguales vs Similares</span></div>
-                            </div>
-                            <div class="metric-value">90%</div>
-                            <p>Efectividad en la selección del comando <strong>"Iguales"</strong>.</p>
-                        </article>
-
-                        <article class="hypo-item">
-                            <div class="card-header">
-                                <div class="project-meta-item"><span>Específicos vs Parecidos</span></div>
-                            </div>
-                            <div class="metric-value">90%</div>
-                            <p>Efectividad en la selección del comando <strong>"Específicos"</strong>.</p>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="feature-block border-top">
-            <div class="container">
-                <div class="process-header">
-                    <span class="stage-tag">Core Functionality</span>
-                    <h3 class="feature-title">Automatización del Cálculo Social</h3>
-                    <p class="section-description">Implementamos una lógica de distribución equitativa que elimina la fricción matemática en mesas grupales, permitiendo cierres de cuenta rápidos y sin errores.</p>
-                </div>
-
-
-                <div class="feature-main-grid mt-60">
-                    <div class="feature-info">
-                        <div class="process-header">
-                            <span class="stage-tag">Eficiencia y Velocidad</span>
-                            <h3 class="feature-title">Montos Iguales</h3>
-                            <p class="section-description">Diseñado específicamente para grupos que buscan una liquidación rápida, eliminando por completo la necesidad de realizar cálculos manuales externos.</p>
-                        </div>
-
-
-                        <div class="pillars-grid">
-                            <div class="highlight-list">
-                                <strong>Lógica del Sistema</strong>
-                                <p>El usuario simplemente ingresa la cantidad de personas y el POS automatiza la división exacta del saldo total de la mesa.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Valor UX</strong>
-                                <p>Reduce drásticamente la carga cognitiva al eliminar la necesidad de recordar o calcular fracciones complejas del monto total.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="feature-visual">
-                        <div class="visual-container glass-effect">
-                            <img src="../media/iguales.gif" alt="Flujo montos iguales" class="feature-gif">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="impact-stats">
-                    <div class="stat-card">
-                        <div class="metric-value">-40%</div>
-                        <strong>Carga Cognitiva</strong>
-                        <p>Reducción directa del estrés operativo al automatizar el cálculo de saldos fraccionados.</p>
-                    </div>
-                    <div class="stat-card">
-                        <div class="metric-value">Aceleración</div>
-                        <strong>Impacto</strong>
-                        <p>Disminución del 40% en el tiempo de procesamiento de pagos en mesas de alta concurrencia.</p>
-                    </div>
-                    <div class="stat-card">
-                        <div class="metric-value">Control</div>
-                        <strong>Libertad</strong>
-                        <p>Información real de que pago se está realizando, repitiendo el flujo hasta completar el proceso.</p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="feature-block border-top">
-            <div class="container">
-                <div class="process-header">
-                    <span class="stage-tag">Core Functionality</span>
-                    <h3 class="feature-title">Estrategia de Cobro Dinámico</h3>
-                    <p class="section-description">Diseñamos una arquitectura que se adapta a la realidad social del consumo, permitiendo transiciones fluidas entre pagos parciales y totales sin romper el flujo operativo.</p>
-                </div>
-
-                <div class="feature-main-grid mt-60">
-                    <div class="feature-info">
-                        <div class="process-header">
-                            <span class="stage-tag">Precisión y Personalización</span>
-                            <h3 class="feature-title">Montos Específicos</h3>
-                            <p class="section-description"> Optimizado para comensales que desean pagar estrictamente su consumo individual, eliminando la fricción de los cálculos externos al dispositivo.</p>
-                        </div>
-
-
-                        <div class="pillars-grid">
-                            <div class="highlight-list">
-                                <strong>Lógica del Sistema</strong>
-                                <p>Permite la entrada manual de montos variables, recalculando el saldo pendiente de la mesa en tiempo real para garantizar un cierre exacto.</p>
-                            </div>
-                            <div class="highlight-list">
-                                <strong>Valor UX</strong>
-                                <p>Entrega flexibilidad total, mitigando el estrés operativo ante solicitudes de cobro no equitativas y mejorando la percepción de control.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="feature-visual">
-                        <div class="visual-container glass-effect">
-                            <img src="../media/especificos.gif" alt="Flujo montos variables" class="feature-gif">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="impact-stats">
-                    <div class="stat-card">
-                        <div class="metric-value">NPS 9</div>
-                        <strong>Satisfacción</strong>
-                        <p>Superamos el NPS 4 inicial al entregar transparencia total en el desglose de saldos.</p>
-                    </div>
-                    <div class="stat-card">
-                        <div class="metric-value">+20%</div>
-                        <strong>Rotación</strong>
-                        <p>Optimización crítica del cierre de cuentas durante las horas de mayor transaccionalidad.</p>
-                    </div>
-                    <div class="stat-card">
-                        <div class="metric-value">Control</div>
-                        <strong>Usabilidad</strong>
-                        <p>El usuario puede definir el monto a pagar sin alterar el saldo restante.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="cap4" class="section-wrapper border-top">
-            <div class="section-content">
-                <div class="container">
-                    <div class="process-header">
-                        <span class="stage-tag">ETAPA 04: IMPACTO Y VALIDACIÓN</span>
-                        <h2 class="feature-title">Handoff de precisión y escala real</h2>
-                        <p class="section-description">
-                            Analizamos los puntos críticos donde el flujo transaccional tradicional colapsa ante la complejidad social de un restaurante, impactando directamente en la rentabilidad y la experiencia del usuario.
-                        </p>
-                    </div>
-
-
-                    <div class="two-columns-grid mt-60">
-                        <div class="col-text">
-                            <p>Tras validar los prototipos de alta fidelidad, ejecutamos un handoff técnico riguroso. El foco fue asegurar que la lógica de negocio se mantuviera intacta frente a las limitaciones de memoria y procesamiento de los terminales
-                                Verifone.
-                            </p>
-                            <div class="pillars-grid">
-                                <div class="highlight-list">
-                                    <strong>Robustez del Sistema</strong>
-                                    <p>Documentación exhaustiva de edge cases y flujos de error para garantizar una operación sin interrupciones en entornos críticos.</p>
-                                </div>
-                                <div class="highlight-list">
-                                    <strong>Consistencia Visual</strong>
-                                    <p>Implementación de Design Tokens específicos para pantallas de baja resolución, optimizando contraste y legibilidad.</p>
-                                </div>
-                                <div class="highlight-list">
-                                    <strong>Hit Areas Ampliadas</strong>
-                                    <p>Rediseño de componentes táctiles para minimizar errores de digitación por parte del personal de servicio.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="image-zoom-trigger">
-                            <img src="../media/division.png" alt="Auditoría de hardware legado" class="img-fluid js-zoomable">
-                            <div class="zoom-hint">Click para expandir</div>
-                        </div>
-
-                        <div id="lightbox-overlay" class="lightbox">
-                            <img id="lightbox-img" src="" alt="Zoom">
-                        </div>
-                    </div>
-
-                    <div class="stat-row mt-60">
-                        <div class="stat-item">
-                            <span class="stat-value">100</span>
-                            <span class="stat-label">Comercios en piloto</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-value">0</span>
-                            <span class="stat-label">Descuadres de caja</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-value">15 min</span>
-                            <span class="stat-label">Cuello de botella eliminado</span>
-                        </div>
-                    </div>
-
-                    <div class="impact-dashboard-grid">
-                        <div class="main-impact-column">
-                            <div class="metric-card">
-                                <span class="impact-label">Logro crítico</span>
-                                <h3>Cero descuadres de caja</h3>
-                                <p>Eliminación total de errores manuales reportados por cálculos fallidos en el cierre de turno.</p>
-                            </div>
-                            <div class="metric-card">
-                                <span class="impact-label">Validación real</span>
-                                <h3>Piloto de 100 comercios</h3>
-                                <p>Arquitectura validada y operando con éxito en una red de prueba de alta transaccionalidad.</p>
-                            </div>
-                        </div>
-                        <div class="secondary-impact-column">
-                            <div class="metric-card">
-                                <span class="impact-label">Eficiencia</span>
-                                <h3>Optimización del "Pico de Pago"</h3>
-                                <p>Reducción crítica de la fricción entre el comensal y el personal durante los momentos de mayor flujo.</p>
-                            </div>
-                            <div class="metric-card roadmap-card">
-                                <span class="impact-label">Visión</span>
-                                <h3>Roadmap Escalable</h3>
-                                <p>Diseño de una arquitectura de información preparada para el despliegue masivo a nivel nacional.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section-wrapper border-top">
-            <div class="section-content">
-                <div class="container narrow">
-                    <div class="final-reflection">
-                        <span class="stage-tag">IMPACTO DE NEGOCIO</span>
-                        <h2>Un cambio de paradigma en pagos</h2>
-                        <p class="reflection-text">
-                            Diseñar para hardware limitado no es diseñar menos — es diseñar con más criterio. La restricción del terminal obligó a priorizar lo esencial: un flujo que el personal pudiera operar bajo presión, sin margen para el error. El resultado fue un piloto de 100 comercios sin descuadres de caja.
-                        </p>
-                        <div class="back-to-top-container">
-                            <a href="../html/restaurante.html" class="back-to-top-link">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg> Volver
-                                al inicio
-                            </a>
-                        </div>
-                        <div class="cta-internal">
-                            <a href="../index.html#projects" class="btn btn-secondary">Explorar más proyectos</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-<!-- CASE STUDY DISCLAIMER -->
-<section>
-    <div class="container">
-        <p>
-            <strong>Nota sobre este caso de estudio.</strong>
-            Este caso fue elaborado con fines profesionales y educativos. La información presentada se basa en experiencias reales de trabajo, información pública y antecedentes autorizados para su difusión. No se incluyen documentos internos, datos de clientes ni elementos que comprometan la operación, seguridad o estrategias vigentes de las organizaciones involucradas. Algunos detalles han sido simplificados para comunicar el proceso de diseño de manera efectiva.
-        </p>
-    </div>
-</section>
-    <footer style="padding: 60px 0; border-top: 1px solid var(--line-separator); text-align: center;">
-        <div class="container">
-            <p style="color: var(--text-soft); font-size: 1rem; margin: 0;">
-                © 2026 Francisco Orellana — fcoux.pd. <br> Santiago, Chile.
-            </p>
-        </div>
-    </footer>
-
-    <script src="../js/main.js"></script>
+  <footer>
+    <p>Recreación del flujo original. No procesa pagos reales.</p>
+    <p>© 2026 Francisco Orellana, fcoux.pd · Santiago, Chile.</p>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script src="../js/pos.js"></script>
+  <script src="../js/story.js"></script>
 </body>
-
 </html>

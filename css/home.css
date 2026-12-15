@@ -1,0 +1,152 @@
+/* Home. Usa los tokens de base.css; aquí solo va lo propio de la portada.
+   Regla de proporción: todos los escenarios miden --stage y todo producto mide --device de alto. */
+:root {
+  --lh-base: 1.5;
+  --text-hero: clamp(2.375rem, 5.4vw, 4.25rem);
+  --w-read: 38rem;
+  --stage: 36rem;
+  --device: 26rem;
+  --radius-stage: 1.25rem;
+  --curve: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --c-link: var(--c-cyan);
+
+  /* Paleta Oliva, un tono por proyecto */
+  --c-noche: #0d2b4a;
+  --c-activo: #0a7ec2;
+  --c-cian: #3ec6d4;
+  --c-frio: #f2f8fd;
+  --c-restaurantes: var(--c-activo);
+  --c-pedidos: var(--c-cian);
+  --c-ecosistema: var(--c-noche);
+  --c-delcocar: color-mix(in srgb, var(--c-activo) 26%, var(--c-frio));
+
+  /* Objetos */
+  --c-device: #14171a;
+  --c-device-edge: #2b2f33;
+  --c-paper: #ffffff;
+  --c-paper-ink: #17150f;
+  --c-paper-soft: #57524a;
+  --c-chip: #e3c878;
+  --c-ok: #17643f;
+  --c-screen: #fbfcfe;
+  --c-screen-ink: #0d1420;
+  --font-pos: 'Roboto', Arial, sans-serif;
+  --shadow-device: 0 1.5rem 2.25rem -0.5rem rgb(20 10 10 / 0.4);
+}
+/* En claro, el azul activo no llega a 4.5:1 en texto chico: enlaces y botón van en azul noche */
+html[data-theme="light"] { --c-link: var(--c-noche); }
+html[data-theme="light"] .btn-primary { --c-cyan: var(--c-noche); --c-cyan-dark: var(--c-activo); }
+main { word-spacing: 0.06em; }
+.btn { letter-spacing: 0; padding-inline: var(--sp-8); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Entrada */
+.intro { padding-block: var(--sp-16) var(--sp-14); }
+.intro__title { font-family: var(--font-display); font-size: var(--text-hero); font-weight: var(--fw-bold); line-height: var(--lh-tight); letter-spacing: var(--ls-snug); text-wrap: balance; color: var(--c-ink); }
+.intro__row { margin-top: var(--sp-8); display: grid; gap: var(--sp-10); }
+.intro__text { max-width: var(--w-read); font-size: var(--text-2xl); line-height: var(--lh-base); text-wrap: pretty; color: var(--c-ink-soft); }
+.intro__text strong { color: var(--c-ink); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+
+/* Proyectos. Orden de lectura: qué es, qué logró, qué parte hice, acción */
+.work { display: grid; gap: var(--sp-20) var(--sp-8); scroll-margin-top: calc(var(--nav-h) + var(--sp-6)); }
+.project { position: relative; min-width: 0; }
+.stage { position: relative; height: var(--stage); display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-stage); background: var(--tone); }
+.project--restaurantes { --tone: var(--c-restaurantes); }
+.project--pedidos { --tone: var(--c-pedidos); }
+.project--ecosistema { --tone: var(--c-ecosistema); }
+.project--delcocar { --tone: var(--c-delcocar); }
+
+.project__text { margin-top: var(--sp-8); display: grid; gap: var(--sp-6); justify-items: start; }
+.project__title { font-family: var(--font-display); font-size: var(--text-h3); font-weight: var(--fw-semibold); line-height: var(--lh-snug); letter-spacing: var(--ls-normal); color: var(--c-ink); }
+.project__role { margin-top: var(--sp-4); font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
+.project__desc { margin-top: var(--sp-3); max-width: 42rem; line-height: var(--lh-base); text-wrap: pretty; color: var(--c-ink); }
+.project__more { display: inline-block; margin-top: var(--sp-5); font-size: var(--text-sm); font-weight: var(--fw-semibold); line-height: var(--lh-base); color: var(--c-link); text-decoration: underline transparent; text-underline-offset: 0.3em; transition: text-decoration-color var(--ease-base); }
+.project__result { display: block; }
+.project__soon { font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
+.project__btn { color: var(--c-ink); }
+.project:hover .project__btn { color: var(--c-link); border-color: currentColor; }
+
+/* Todo el bloque es clickeable, con un solo enlace para el teclado */
+.project__link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-stage); }
+.project__link:focus-visible { outline: none; }
+.project__link:focus-visible::after { outline: 2px solid var(--c-link); outline-offset: 4px; }
+.row:hover .project__more { text-decoration-color: currentColor; }
+
+/* Productos: mismo alto, completos y centrados */
+.device { height: var(--device); width: auto; max-width: none; transition: transform 0.5s var(--curve); }
+.project:hover .device { transform: translateY(-0.5rem); }
+.phones { display: flex; gap: var(--sp-5); }
+.phone { border: 0.3125rem solid var(--c-device); border-radius: 1.75rem; box-shadow: var(--shadow-device); }
+.laptop { position: relative; display: grid; justify-items: center; }
+.laptop__screen { height: calc(var(--device) - var(--sp-4)); width: auto; border: 0.625rem solid var(--c-device); border-bottom-width: 0.75rem; border-radius: 1rem 1rem 0 0; }
+.laptop__base { width: calc(100% + var(--sp-16)); height: var(--sp-4); border-radius: 0 0 1rem 1rem; background: linear-gradient(var(--c-device-edge), var(--c-device)); box-shadow: var(--shadow-device); }
+
+/* El POS divide la cuenta entre cuatro */
+.split { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: var(--sp-16); }
+.pos { position: relative; height: var(--device); aspect-ratio: 891 / 1700; font-size: calc(var(--device) / 36.375); }
+.pos__img { width: 100%; height: 100%; filter: drop-shadow(0 1.25rem 1.25rem rgb(20 10 10 / 0.4)); }
+.pos__screen { position: absolute; top: 20.3%; left: 10.9%; width: 76.6%; height: 25%; display: grid; grid-template-rows: auto 1fr auto; text-align: center; font-family: var(--font-pos); font-size: 1em; font-weight: var(--fw-medium); line-height: 1.32; white-space: pre-line; color: var(--c-screen-ink); background: var(--c-screen); border: 1px solid var(--c-screen-ink); }
+.pos__bar { color: var(--c-screen); background: var(--c-screen-ink); }
+.pos__bar--split { display: flex; justify-content: space-between; padding-inline: 0.5em; }
+.pos__body { display: grid; align-content: center; }
+.payers { display: none; list-style: none; gap: var(--sp-8); }
+.payer { position: relative; width: 13.5rem; height: 8.5rem; padding: var(--sp-5); display: flex; flex-direction: column; justify-content: space-between; border-radius: 0.875rem; color: var(--c-paper-ink); background: var(--c-paper); box-shadow: 0 1rem 1.5rem -0.75rem rgb(20 10 10 / 0.45); transition: transform 0.5s var(--curve); }
+.payer::before { content: ''; width: 1.875rem; height: 1.375rem; border-radius: var(--radius-xs); background: var(--c-chip); }
+.payer__name { display: block; font-size: var(--text-sm); line-height: var(--lh-normal); color: var(--c-paper-soft); }
+.payer__amount { font-size: var(--text-2xl); font-weight: var(--fw-bold); line-height: var(--lh-normal); font-variant-numeric: tabular-nums; }
+.payer__state { position: absolute; top: var(--sp-5); right: var(--sp-5); font-size: var(--text-sm); font-weight: var(--fw-semibold); line-height: 1.375rem; color: var(--c-ok); opacity: 0; transition: opacity 0.3s; }
+.payer--now { transform: translateX(var(--toward)) scale(1.06); }
+.payer--paid .payer__state { opacity: 1; }
+.payers--left { --toward: 1rem; }
+.payers--right { --toward: -1rem; }
+.stage__pause { position: absolute; z-index: 2; right: var(--sp-5); bottom: var(--sp-5); width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: var(--radius-full); color: var(--c-paper); }
+.stage__pause[hidden] { display: none; }
+.stage__pause:hover { background: rgb(0 0 0 / 0.18); }
+.stage__pause:focus-visible { outline-color: var(--c-paper); outline-offset: -4px; }
+.stage__pause [data-icon="play"], .stage__pause[aria-pressed="true"] [data-icon="pause"] { display: none; }
+.stage__pause[aria-pressed="true"] [data-icon="play"] { display: block; }
+
+/* Otros proyectos */
+.rows { margin-top: var(--sp-24); list-style: none; border-bottom: 1px solid var(--c-border-mid); }
+.row { position: relative; padding-block: var(--sp-8); display: grid; gap: var(--sp-4); border-top: 1px solid var(--c-border-mid); }
+.row__title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--fw-semibold); line-height: var(--lh-snug); letter-spacing: var(--ls-normal); color: var(--c-ink); }
+.row .project__role { margin-top: var(--sp-2); }
+.row .project__desc { margin-top: 0; }
+.row .project__more { margin-top: 0; justify-self: start; }
+
+/* Contacto */
+.contact { padding-block: var(--sp-20); scroll-margin-top: var(--nav-h); }
+.contact__title { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: var(--ls-snug); text-wrap: balance; color: var(--c-ink); }
+.contact__text { max-width: var(--w-read); margin-block: var(--sp-5) var(--sp-10); line-height: var(--lh-relaxed); text-wrap: pretty; color: var(--c-ink-soft); }
+
+@media (min-width: 769px) {
+  .intro { padding-block: var(--sp-20) var(--sp-20); }
+  .intro__row { grid-template-columns: 1fr auto; align-items: center; }
+  .work { row-gap: var(--sp-28); }
+  .work { grid-template-columns: 1fr 1fr; }
+  .project--large { grid-column: 1 / -1; }
+  .project--large .project__text { grid-template-columns: 1fr auto; column-gap: var(--sp-12); align-items: center; }
+  .project--large .project__desc { font-size: var(--text-2xl); }
+  .project--large .project__title { font-size: var(--text-3xl); letter-spacing: var(--ls-snug); }
+  .row { grid-template-columns: 1fr 2fr auto; column-gap: var(--sp-6); align-items: center; }
+  .contact { padding-block: var(--sp-32); }
+}
+@media (min-width: 900px) { .payers { display: grid; } }
+@media (max-width: 1000px) { :root { --stage: 29rem; --device: 21rem; } .payer { width: 11rem; } .split { column-gap: var(--sp-8); } .project--ecosistema .device, .phone { --device: 17.5rem; } }
+@media (max-width: 899px) { .split { grid-template-columns: auto; } }
+@media (max-width: 768px) {
+  :root { --stage: 26rem; --device: 20rem; }
+  .theme-toggle { margin-left: auto; }
+  .laptop { --device: 12.25rem; }
+  .laptop__screen { border-width: 0.375rem; }
+  .laptop__base { width: calc(100% + var(--sp-5)); height: var(--sp-2); }
+  .project--ecosistema .device { --device: 18rem; }
+  .phones { gap: var(--sp-3); }
+  .phone { --device: 18rem; border-width: 0.25rem; border-radius: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .device, .payer, .payer__state { transition: none; }
+  .project:hover .device { transform: none; }
+}

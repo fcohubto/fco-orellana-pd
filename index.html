@@ -1,287 +1,174 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Francisco Orellana — fcoux.pd</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta name="description" content="Product Designer con foco en research, sistemas y estrategia. He escalado flujos de pago nacionales y rediseñado ecosistemas de alta transaccionalidad." />
-  <meta property="og:title" content="Francisco Orellana — fcoux.pd" />
-  <meta property="og:description" content="Product Designer con foco en research, sistemas y estrategia. He escalado flujos de pago nacionales y rediseñado ecosistemas de alta transaccionalidad." />
-  <meta property="og:image" content="https://fcohubto.github.io/fco-orellana-pd/media/preview.jpg" />
-  <meta property="og:url" content="https://fcohubto.github.io/fco-orellana-pd/" />
-  <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/index.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Francisco Orellana | Product Designer</title>
+  <meta name="description" content="Product Designer con 5 años de experiencia. Primero en Transbank, hoy directo con empresas.">
+  <meta property="og:title" content="Francisco Orellana | Product Designer">
+  <meta property="og:description" content="Convierto procesos en productos digitales. Product Designer con 5 años de experiencia. Primero en Transbank, hoy directo con empresas.">
+  <meta property="og:image" content="https://fcohubto.github.io/fco-orellana-pd/media/preview.jpg">
+  <meta property="og:url" content="https://fcohubto.github.io/fco-orellana-pd/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Roboto:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
   <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
-
 <body>
+    <header class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo"><strong>fcoux</strong>.pd</a>
+            <nav class="desktop-nav" aria-label="Navegación principal">
+                <a href="#projects">Proyectos</a>
+                <a href="#contact">Contacto</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Activar modo claro">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+            <a href="#projects">Proyectos</a>
+            <a href="#contact">Contacto</a>
+        </nav>
+    </header>
 
-  <header class="navbar" id="navbar">
-    <div class="container nav-content">
-      <a href="index.html" class="logo"><strong>fcoux</strong>.pd</a>
-      <nav class="desktop-nav" aria-label="Navegación principal">
-        <a href="#whoami">Resume</a>
-        <a href="#projects">Casos</a>
-        <a href="#contact">Contacto</a>
-      </nav>
-      <button class="theme-toggle" id="themeToggle" aria-label="Activar modo claro">
-        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      </button>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
-      <a href="#whoami">Resume</a>
-      <a href="#projects">Casos</a>
-      <a href="#contact">Contacto</a>
-    </nav>
-  </header>
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Product Designer · Santiago, Chile</p>
-        <h1>Convierto procesos en experiencias con <span class="accent">objetivos</span> reales</h1>
-        <p class="hero-body">Research, sistemas y estrategia — no solo pantallas. Sé cuándo el problema real no es el que aparece al principio y cómo construir procesos end to end, con IA como parte del método, para convertir objetivos en resultados.</p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Ver casos de estudio</a>
+  <main class="container">
+    <section class="intro" id="about">
+      <h1 class="intro__title">Convierto procesos en productos digitales</h1>
+      <div class="intro__row">
+        <p class="intro__text">Soy <strong>Francisco Orellana</strong>, Product Designer con 5 años de experiencia. Primero en Transbank, hoy directo con empresas.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Ver proyectos</a>
+          <a class="btn btn-outline" href="https://drive.google.com/file/d/1DukevKoUTuz3YmqU4nQAWcCzyHPK4ZQq/view?usp=sharing" target="_blank" rel="noopener">Descargar CV</a>
         </div>
       </div>
     </section>
 
+    <section aria-labelledby="work-title">
+      <h2 class="sr-only" id="work-title">Proyectos</h2>
+      <div class="work" id="projects">
 
-    <!-- QUIÉN SOY -->
-    <section class="section-whoami" id="whoami">
-      <div class="container">
-        <h2 class="section-label">Quién soy</h2>
-        <p class="whoami-statement">Diseño y construyo sistemas digitales end-to-end — con IA como parte del método, no como etiqueta.</p>
-        <p class="whoami-lead">Más de 4 años liderando equipos y proyectos en fintech y medios de pago, hoy construyendo productos propios y sistemas para clientes bajo Olivacraft, mi estudio. Mi trabajo abarca discovery, arquitectura de información, sistemas de diseño y acompañamiento estratégico, siempre con el mismo foco: entender el problema antes de diseñar la solución.</p>
-
-        <div class="stats-strip">
-          <div class="stat-item">
-            <span class="stat-number">5</span>
-            <span class="stat-label">Sistemas diseñados end-to-end.</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">4+</span>
-            <span class="stat-label">Años liderando equipos y proyectos.</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">3</span>
-            <span class="stat-label">Industrias distintas — fintech, logística, producto propio.</span>
-          </div>
-        </div>
-
-        <div class="pillars-grid">
-          <div class="pillar-item">
-            <h3 class="pillar-title">Entiendo antes de diseñar</h3>
-            <p class="pillar-body">Antes de proponer cualquier solución, investigo cómo se comportan los usuarios, qué los frena y qué los convence. Las decisiones tienen respaldo, no son intuición.</p>
-          </div>
-          <div class="pillar-item">
-            <h3 class="pillar-title">Diseño que funciona</h3>
-            <p class="pillar-body">Creo interfaces claras, estructuradas y fáciles de usar. He trabajado en productos usados por miles de personas, en entornos donde un error tiene costo real.</p>
-          </div>
-          <div class="pillar-item">
-            <h3 class="pillar-title">Proceso estructurado y trazable</h3>
-            <p class="pillar-body">Cada proyecto sigue OLIVA, el framework propio de Olivacraft — mi estudio de diseño — en 3 fases: ingesta lógica con IA para mapear reglas de negocio, sistema de componentes, y una capa de refactorización y QA híbrida antes de entregar. Nada queda en el aire ni depende de la memoria.</p>
-          </div>
-        </div>
-
-        <div class="whoami-logos">
-          <span class="whoami-logos-label">He trabajado con</span>
-          <div class="whoami-logos-row">
-            <span>Transbank</span>
-            <span>Haulmer</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CASOS DE ESTUDIO -->
-    <section class="section-projects" id="projects">
-      <div class="container">
-        <h2 class="section-label">Casos de Estudio</h2>
-        <div class="projects">
-
-          <!-- DESTACADO -->
-          <article class="project-card project-card--featured">
-            <a href="html/delcocar.html" class="project-card-link">
-              <div class="project-meta">
-                <span class="case-num">Servicio automotriz</span>
-                <h3>Sitio web de Delcocar</h3>
-                <p class="project-role">Product Designer · Olivacraft</p>
-                <div class="card-metric">
-                  <span class="metric-value">8 semanas</span>
-                  <span class="metric-label">de la firma a la publicación</span>
-                </div>
+        <article class="project project--large project--restaurantes">
+          <div class="stage">
+            <div class="split" role="img" aria-label="Un terminal de pago divide una cuenta de $100.000 entre cuatro personas, cada una con su monto.">
+              <ul class="payers payers--left">
+                <li class="payer" data-turn="0" data-amount="32000"><span class="payer__state">Pagado</span><span><span class="payer__name">Ana</span><span class="payer__amount">$32.000</span></span></li>
+                <li class="payer" data-turn="2" data-amount="18000"><span class="payer__state">Pagado</span><span><span class="payer__name">Sofía</span><span class="payer__amount">$18.000</span></span></li>
+              </ul>
+              <div class="pos">
+                <img class="pos__img" src="media/pos.webp" width="891" height="1700" alt="">
+                <div class="pos__screen" id="posScreen"></div>
               </div>
-              <div class="project-body">
-                <p class="project-description">Un taller con más de 30 años de oficio no tenía sitio web. Llevé el proyecto completo, desde la venta hasta la publicación.</p>
-                <div class="project-tags">
-                  <span class="tag tag-primary">Olivacraft</span>
-                  <span class="tag tag-secondary">De punta a punta</span>
-                </div>
-              </div>
-              <span class="case-arrow" aria-hidden="true">→</span>
-            </a>
-          </article>
-
-          <!-- FINTECH: DOS CARDS -->
-          <div class="projects-row">
-            <article class="project-card">
-              <a href="html/restaurante.html" class="project-card-link">
-                <div class="project-meta">
-                  <span class="case-num">Fintech</span>
-                  <h3>Pago en Restaurantes</h3>
-                  <p class="project-role">Lead Designer · Transbank</p>
-                  <div class="card-metric">
-                    <span class="metric-value">NPS 4 → 9</span>
-                    <span class="metric-label">satisfacción del flujo</span>
-                  </div>
-                </div>
-                <div class="project-body">
-                  <p class="project-description">Eliminación de la fricción contable en pagos divididos y optimización de la rotación de mesas. NPS del flujo: de 4 a 9.</p>
-                  <div class="project-tags">
-                    <span class="tag tag-primary">Transbank</span>
-                    <span class="tag tag-secondary">UX Strategy</span>
-                  </div>
-                </div>
-                <span class="case-arrow" aria-hidden="true">→</span>
-              </a>
-            </article>
-
-            <article class="project-card">
-              <a href="html/ecosistemas.html" class="project-card-link">
-                <div class="project-meta">
-                  <span class="case-num">Fintech</span>
-                  <h3>Ecosistema POS</h3>
-                  <p class="project-role">Lead Designer · Transbank</p>
-                  <div class="card-metric">
-                    <span class="metric-value">400k+</span>
-                    <span class="metric-label">terminales impactados</span>
-                  </div>
-                </div>
-                <div class="project-body">
-                  <p class="project-description">Rediseño sistémico y estandarización del flujo de pagos nacional tras 30 años de inercia tecnológica. 400k+ terminales.</p>
-                  <div class="project-tags">
-                    <span class="tag tag-primary">Transbank</span>
-                    <span class="tag tag-secondary">Design Systems</span>
-                  </div>
-                </div>
-                <span class="case-arrow" aria-hidden="true">→</span>
-              </a>
-            </article>
+              <ul class="payers payers--right">
+                <li class="payer" data-turn="1" data-amount="24000"><span class="payer__state">Pagado</span><span><span class="payer__name">Pedro</span><span class="payer__amount">$24.000</span></span></li>
+                <li class="payer" data-turn="3" data-amount="26000"><span class="payer__state">Pagado</span><span><span class="payer__name">Luis</span><span class="payer__amount">$26.000</span></span></li>
+              </ul>
+            </div>
+            <button class="stage__pause" id="posPause" type="button" aria-label="Pausar la animación" aria-pressed="false">
+              <svg data-icon="pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+              <svg data-icon="play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+            </button>
           </div>
-
-          <!-- ROW COMPACT -->
-          <div class="projects-row projects-row--compact">
-            <article class="project-card">
-              <a href="html/fletes.html" class="project-card-link">
-                <div class="project-meta">
-                  <span class="case-num">Logística</span>
-                  <h3>FleteApp</h3>
-                  <p class="project-role">Product Designer · Olivacraft</p>
-                  <div class="card-metric">
-                    <span class="metric-value">1h → 5min</span>
-                    <span class="metric-label">tiempo de cotización</span>
-                  </div>
-                </div>
-                <div class="project-body">
-                  <p class="project-description">Cotizador de transporte para PYMES. Diseñé el producto completo — desde la lógica de negocio hasta la interfaz. De 1 hora a 5 minutos.</p>
-                  <div class="project-tags">
-                    <span class="tag tag-primary">Producto propio</span>
-                    <span class="tag tag-secondary">MVP</span>
-                  </div>
-                </div>
-                <span class="case-arrow" aria-hidden="true">→</span>
-              </a>
-            </article>
-
-            <article class="project-card">
-              <a href="html/haulmer.html" class="project-card-link">
-                <div class="project-meta">
-                  <span class="case-num">Fintech</span>
-                  <h3>TUU Workspace</h3>
-                  <p class="project-role">Product Designer · Haulmer</p>
-                  <div class="card-metric">
-                    <span class="metric-value">8 etapas</span>
-                    <span class="metric-label">del Product Journey 3.0</span>
-                  </div>
-                </div>
-                <div class="project-body">
-                  <p class="project-description">Rediseño de la arquitectura de información del workspace TUU a partir del Product Journey 3.0 y auditoría del Design System.</p>
-                  <div class="project-tags">
-                    <span class="tag tag-primary">Haulmer</span>
-                    <span class="tag tag-secondary">Product Discovery</span>
-                  </div>
-                </div>
-                <span class="case-arrow" aria-hidden="true">→</span>
-              </a>
-            </article>
-
-            <article class="project-card">
-              <a href="html/oliva.html" class="project-card-link">
-                <div class="project-meta">
-                  <span class="case-num">Producto</span>
-                  <h3>OLIVA OS</h3>
-                  <p class="project-role">Product Designer · Olivacraft</p>
-                  <div class="card-metric">
-                    <span class="metric-value">77 sesiones</span>
-                    <span class="metric-label">registradas en uso activo</span>
-                  </div>
-                </div>
-                <div class="project-body">
-                  <p class="project-description">Mi sistema operativo personal — pipeline, prompts e ideas en un solo lugar para sostener muchos frentes de trabajo con IA sin perder estado. Fui el diseñador y el cliente al mismo tiempo.</p>
-                  <div class="project-tags">
-                    <span class="tag tag-primary">Sistema Operativo</span>
-                    <span class="tag tag-secondary">IA · Driven</span>
-                  </div>
-                </div>
-                <span class="case-arrow" aria-hidden="true">→</span>
-              </a>
-            </article>
+          <div class="project__text">
+            <div>
+              <h3 class="project__title"><a class="project__link" href="html/restaurante.html">Pago en Restaurantes</a></h3>
+              <p class="project__desc">Dividir la cuenta sin que el garzón saque el cálculo. <strong class="project__result">El NPS subió de&nbsp;4&nbsp;a&nbsp;9 en 100&nbsp;comercios.</strong></p>
+              <p class="project__role">Transbank · Investigación, flujo, pruebas y entrega a desarrollo</p>
+            </div>
+            <span class="btn btn-outline project__btn" aria-hidden="true">Ver el caso</span>
           </div>
+        </article>
 
-        </div>
+        <article class="project project--large project--pedidos">
+          <div class="stage">
+            <div class="laptop device">
+              <img class="laptop__screen" src="media/pedidos.webp" width="1600" height="1000" alt="Panel de pedidos agrupados por lo que falta en cada uno. Los clientes son ficticios.">
+              <div class="laptop__base"></div>
+            </div>
+          </div>
+          <div class="project__text">
+            <div>
+              <h3 class="project__title">Oliva Pedidos</h3>
+              <p class="project__desc">Una fábrica anotaba sus pedidos en un cuaderno. <strong class="project__result">Hoy el dueño registra cada pedido nuevo en este panel.</strong></p>
+              <p class="project__role">Creacort · Levantamiento, diseño y desarrollo</p>
+            </div>
+            <span class="project__soon">Caso en preparación</span>
+          </div>
+        </article>
+
+        <article class="project project--ecosistema">
+          <div class="stage">
+            <img class="device" src="media/pantallas.webp" width="1260" height="1260" loading="lazy" alt="Doce pantallas del POS con un mismo diseño: monto, propina, cuotas, clave, aprobado y rechazado.">
+          </div>
+          <div class="project__text">
+            <div>
+              <h3 class="project__title"><a class="project__link" href="html/ecosistemas.html">Ecosistema POS</a></h3>
+              <p class="project__desc">144 flujos de pago bajo un mismo sistema de diseño, tras 30 años sin cambios.</p>
+              <p class="project__role">Transbank · Auditoría, sistema de diseño y coordinación de 6 células</p>
+            </div>
+            <span class="btn btn-outline project__btn" aria-hidden="true">Ver el caso</span>
+          </div>
+        </article>
+
+        <article class="project project--delcocar">
+          <div class="stage">
+            <div class="phones">
+              <img class="phone device" src="media/delcocar-inicio.webp" width="500" height="1082" loading="lazy" alt="Portada del sitio de Delcocar en un teléfono.">
+              <img class="phone device" src="media/delcocar-servicios.webp" width="500" height="1082" loading="lazy" alt="Página de servicios del sitio de Delcocar.">
+            </div>
+          </div>
+          <div class="project__text">
+            <div>
+              <h3 class="project__title"><a class="project__link" href="html/delcocar.html">Sitio web de Delcocar</a></h3>
+              <p class="project__desc">Un taller con más de 30 años de oficio no tenía sitio web. Lo llevé de la venta a la publicación.</p>
+              <p class="project__role">Delcocar · Venta, diseño, código y publicación</p>
+            </div>
+            <span class="btn btn-outline project__btn" aria-hidden="true">Ver el caso</span>
+          </div>
+        </article>
       </div>
+
+      <ul class="rows">
+        <li class="row">
+          <div>
+            <h3 class="row__title"><a class="project__link" href="html/fletes.html">FleteApp</a></h3>
+            <p class="project__role">Producto propio · Diseño y desarrollo</p>
+          </div>
+          <p class="project__desc">Un cotizador de fletes que funciona en el celular, incluso sin conexión.</p>
+          <span class="project__more" aria-hidden="true">Ver el caso</span>
+        </li>
+        <li class="row">
+          <div>
+            <h3 class="row__title"><a class="project__link" href="html/haulmer.html">TUU Workspace</a></h3>
+            <p class="project__role">Haulmer · Investigación y arquitectura de información</p>
+          </div>
+          <p class="project__desc">Entrevistas con 5 equipos para reordenar un espacio de trabajo que creció sin estructura.</p>
+          <span class="project__more" aria-hidden="true">Ver el caso</span>
+        </li>
+      </ul>
     </section>
 
-    <!-- CONTACTO -->
-    <section class="section-contact" id="contact">
-      <div class="container">
-       <h2>
-    ¿Buscas un Product Designer?
-</h2>
-
-<p>
-    Actualmente estoy abierto a nuevas oportunidades en equipos de producto, <br>
-    UX y diseño digital. Si crees que puedo aportar a tu equipo, conversemos.
-</p>
-        <div class="contact-actions">
-          <a href="mailto:orellanav.francisco@gmail.com" class="btn btn-primary">orellanav.francisco@gmail.com</a>
-          <a href="https://www.linkedin.com/in/francisco-orellana-v" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://drive.google.com/file/d/1DukevKoUTuz3YmqU4nQAWcCzyHPK4ZQq/view?usp=sharing" class="btn btn-outline" target="_blank" rel="noopener">Descargar CV</a>
-        </div>
+    <section class="contact" id="contact">
+      <h2 class="contact__title">¿Buscas un Product Designer?</h2>
+      <p class="contact__text">Estoy abierto a nuevas oportunidades en equipos de producto, UX y diseño digital. Si crees que puedo aportar a tu equipo, conversemos.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:orellanav.francisco@gmail.com">orellanav.francisco@gmail.com</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/francisco-orellana-v" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-outline" href="https://drive.google.com/file/d/1DukevKoUTuz3YmqU4nQAWcCzyHPK4ZQq/view?usp=sharing" target="_blank" rel="noopener">Descargar CV</a>
       </div>
     </section>
-
   </main>
 
-  <footer>
-    <p>© 2026 Francisco Orellana — fcoux.pd · Santiago, Chile.</p>
-  </footer>
-
+  <footer><p>© 2026 Francisco Orellana, fcoux.pd · Santiago, Chile.</p></footer>
   <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
 </body>
-
 </html>
