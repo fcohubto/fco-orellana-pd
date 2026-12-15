@@ -22,6 +22,7 @@
   --play-h:  calc(100dvh - 10rem - var(--air-top) - var(--air-mid));
 
   /* Columnas que define cada caso */
+  --steps:      1.15fr repeat(4, 1fr);
   --team:       repeat(4, 1fr);
   --duo:        1fr 1fr;
   --gap-figure: var(--sp-8);
@@ -64,7 +65,7 @@ main { overflow-x: clip; }
 
 /* 3. PASOS — muestran lo elegido y permiten volver */
 
-.steps { width: 100%; max-width: 32rem; margin-inline: auto; list-style: none; display: grid; grid-template-columns: 1.15fr repeat(4, 1fr); gap: var(--sp-2); }
+.steps { width: 100%; max-width: 32rem; margin-inline: auto; list-style: none; display: grid; grid-template-columns: var(--steps); gap: var(--sp-2); }
 .step { position: relative; width: 100%; min-height: var(--tap); padding-top: var(--sp-4); display: flex; flex-direction: column; text-align: left; font-size: var(--text-sm); line-height: var(--lh-normal); color: var(--c-ink-soft); }
 .step::before, .step::after { content: ''; position: absolute; inset: 0 0 auto; height: var(--sp-1); border-radius: var(--radius-full); background: var(--c-border-mid); }
 .step::after { background: var(--c-cyan); transform: scaleX(var(--fill, 0)); transform-origin: left; transition: transform 0.4s var(--curve); }
@@ -117,6 +118,8 @@ main { overflow-x: clip; }
 .chapter > .chapter__with { margin-top: var(--sp-2); font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
 .chapter > .chapter__text { max-width: var(--w-read); margin-top: var(--sp-6); line-height: var(--lh-relaxed); text-wrap: pretty; color: var(--c-ink); }
 .chapter > .chapter__text + .chapter__text { margin-top: var(--sp-4); }
+.chapter > .chapter__sub { margin-top: var(--sp-16); font-size: var(--text-2xl); font-weight: var(--fw-semibold); line-height: var(--lh-normal); color: var(--c-ink); }
+.chapter > .chapter__sub + .chapter__text { margin-top: var(--sp-3); }
 .chapter > .chapter__note { margin-top: var(--sp-4); font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
 
 
@@ -125,7 +128,7 @@ main { overflow-x: clip; }
 .voice { max-width: 40rem; padding-left: var(--sp-5); border-left: 3px solid var(--c-cyan); }
 .voice__text { font-size: var(--text-2xl); line-height: var(--lh-base); text-wrap: pretty; color: var(--c-ink); }
 .voice__who { margin-top: var(--sp-2); font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
-.voice__who a { text-decoration: underline; text-underline-offset: 0.2em; color: var(--c-ink); }
+:is(.voice__who, .chapter__text) a { text-decoration: underline; text-underline-offset: 0.2em; color: var(--c-ink); }
 
 .pairs { width: 100%; border-collapse: collapse; line-height: var(--lh-normal); }
 .pairs :is(th, td) { padding: var(--sp-4) var(--sp-4) var(--sp-4) 0; text-align: left; vertical-align: middle; }
@@ -154,7 +157,7 @@ main { overflow-x: clip; }
 }
 
 @media (min-width: 64rem) {
-  :root { --gap-figure: var(--sp-10); }
+  :root { --steps: repeat(5, 1fr); --gap-figure: var(--sp-10); }
 
   .stage { min-height: calc(100dvh - var(--nav-h) - 1px); align-items: start; gap: var(--air-mid) var(--sp-16); padding-block: var(--air-top) var(--sp-8); }
   .stage__intro { grid-area: intro; display: block; }
@@ -163,7 +166,7 @@ main { overflow-x: clip; }
   .stage__progress { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: var(--sp-12); }
   .stage__restart { display: inline-flex; }
 
-  .steps { max-width: none; grid-template-columns: repeat(5, 1fr); gap: var(--sp-4); }
+  .steps { max-width: none; gap: var(--sp-4); }
   .step { min-height: 3.75rem; }
   .step--done .step__name { display: block; }
   .step__value { font-size: var(--text-2xl); }

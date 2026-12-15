@@ -1,139 +1,174 @@
-/* ============================================================
-   Sitio web de Delcocar: caso de estudio
-   Componentes compartidos: base.css + caso.css + restaurante.css
-   Aquí va solo lo propio de este caso.
-   ============================================================ */
+/* DELCOCAR — teléfono, pantallas del recorrido y evidencia propia del caso.
+   Pasos, instrucción y relato vienen de estudio.css.
+   ================================================ */
 
-/* --- Decisiones: cuatro tarjetas en dos columnas, sin una sola al final --- */
 
-.hypothesis-grid--two {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* 1. TOKENS */
+
+:root {
+  --team:  2fr 1.2fr 1fr;
+  --steps: repeat(3, 1fr);
+
+  /* Teléfono */
+  --phone-h:       clamp(30rem, calc(100dvh - 15rem), 38rem);
+  --phone-w:       19rem;
+  --bezel:         0.5rem;
+  --c-device:      #1b1f24;
+  --c-device-rim:  rgb(255 255 255 / 0.14);
+  --shadow-device: 0 1.5rem 2rem -0.75rem rgb(0 0 0 / 0.45);
+
+  /* Instagram */
+  --ig-bg:    #ffffff;
+  --ig-ink:   #121212;
+  --ig-soft:  #62676c;
+  --ig-line:  #d5d8db;
+  --ig-blue:  #0061a8;
+  --ig-arrow: rgb(255 255 255 / 0.92);
+
+  /* Sitio: colores de delcocar.cl */
+  --d-ink:     #100f0d;
+  --d-cream:   #f4efe6;
+  --d-text:    #17150f;
+  --d-soft:    #57524a;
+  --d-navy:    #1f3a5f;
+  --d-navy-2:  #162b47;
+  --d-scrim:   linear-gradient(rgb(16 15 13 / 0.35), rgb(16 15 13 / 0.9));
+  --font-site: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  /* WhatsApp */
+  --w-top:    #0b5f53;
+  --w-bg:     #efe9e0;
+  --w-field:  #ffffff;
+  --w-bubble: #d9fdd3;
+  --w-ink:    #111b21;
+  --w-soft:   #5b6870;
+  --w-send:   #0b7a5f;
 }
 
-/* --- Evolución del sitio: tres momentos --- */
 
-.site-evolution {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--sp-6);
+/* 2. TELÉFONO */
+
+.phone { width: var(--phone-w); max-width: 100%; height: var(--phone-h); padding: var(--bezel); border-radius: 2.25rem; background: var(--c-device); box-shadow: var(--shadow-device), inset 0 0 0 1px var(--c-device-rim); }
+.screen { height: 100%; overflow: hidden auto; scrollbar-width: none; border-radius: 1.75rem; font-size: var(--text-sm); line-height: var(--lh-normal); background: var(--ig-bg); }
+.screen svg { flex: none; width: var(--sp-6); height: var(--sp-6); }
+.screen button { touch-action: manipulation; }
+.screen :focus-visible { outline-color: var(--ig-blue); outline-offset: -3px; }
+.logo-mark { --size: 2.5rem; flex: none; width: var(--size); height: var(--size); }
+.logo-mark--sm { --size: 2rem; }
+.logo-mark--lg { --size: 4.5rem; }
+
+.stage__origin { max-width: 34rem; margin: var(--sp-2) auto 0; text-align: center; font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
+
+
+/* 3. INSTAGRAM — publicación y perfil */
+
+.ig { height: 100%; display: flex; flex-direction: column; color: var(--ig-ink); }
+.ig__account { flex: none; min-height: 3.25rem; padding-inline: var(--sp-4); display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-semibold); color: inherit; }
+.ig__account:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+.ig__media { position: relative; flex: 0 1 auto; min-height: 0; aspect-ratio: 3 / 4; }
+.ig__slides { height: 100%; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
+.ig__slides li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.ig__slides img { width: 100%; height: 100%; object-fit: cover; }
+.ig__arrow { position: absolute; top: 50%; width: var(--tap); height: var(--tap); display: grid; place-items: center; border-radius: var(--radius-full); color: var(--ig-ink); translate: 0 -50%; }
+.ig__arrow::before { content: ''; position: absolute; inset: var(--sp-1); border-radius: inherit; background: var(--ig-arrow); }
+.ig__arrow svg { position: relative; width: var(--sp-5); height: var(--sp-5); }
+.ig__arrow--prev { left: var(--sp-1); }
+.ig__arrow--next { right: var(--sp-1); }
+.ig__bar { position: relative; flex: none; padding: var(--sp-3) var(--sp-4) var(--sp-2); display: flex; gap: var(--sp-4); }
+.ig__dots { position: absolute; right: var(--sp-4); top: 50%; display: flex; gap: var(--sp-1); }
+.ig__dots i { width: 0.375rem; height: 0.375rem; border-radius: var(--radius-full); background: var(--ig-line); }
+.ig__dots .is-on { background: var(--ig-blue); }
+.ig__copy { flex: none; margin-inline: var(--sp-4); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+.ig__top { flex: none; min-height: 3.25rem; display: flex; align-items: center; border-bottom: 1px solid var(--ig-line); }
+.ig__back { width: var(--tap); height: var(--tap); display: grid; place-items: center; color: inherit; }
+.bio { padding: var(--sp-4) var(--sp-4) var(--sp-3); display: flex; align-items: center; gap: var(--sp-4); }
+.bio__name { font-size: var(--text-base); font-weight: var(--fw-bold); }
+.bio__soft { color: var(--ig-soft); }
+.bio__text { padding-inline: var(--sp-4); }
+.bio__links { padding: var(--sp-1) var(--sp-4); list-style: none; }
+.bio__link { width: 100%; min-height: var(--tap); display: flex; align-items: center; gap: var(--sp-2); text-align: left; font-weight: var(--fw-semibold); color: var(--ig-blue); }
+.bio__link svg { width: var(--sp-5); height: var(--sp-5); }
+.bio__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.bio__saved { padding: var(--sp-2) var(--sp-4) var(--sp-4); display: flex; gap: var(--sp-5); list-style: none; text-align: center; }
+.bio__saved img { display: block; width: 3.5rem; height: 3.5rem; margin: 0 auto var(--sp-1); border-radius: var(--radius-full); }
+.bio__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; list-style: none; }
+.bio__grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+
+/* 4. SITIO */
+
+.site { min-height: 100%; color: var(--d-text); background: var(--d-cream); }
+.site__hero { padding: var(--sp-3) var(--sp-4) var(--sp-4); display: grid; gap: var(--sp-6); color: var(--d-cream); background: var(--d-scrim), url('../media/delcocar/sitio-portada.webp') 75% 40% / cover, var(--d-ink); }
+.site__nav { display: flex; align-items: center; justify-content: space-between; }
+.site__title { font-family: var(--font-site); font-size: var(--text-icon); font-weight: var(--fw-semibold); line-height: var(--lh-tight); text-transform: uppercase; color: var(--d-cream); }
+.site__title--dark { font-size: var(--text-h3); color: var(--d-text); }
+.site__work { padding: var(--sp-4); display: grid; }
+.site__car { margin-top: var(--sp-3); font-size: var(--text-base); font-weight: var(--fw-bold); }
+.site__damage { color: var(--d-soft); }
+.site__btn { margin-top: var(--sp-4); min-height: 3rem; padding-inline: var(--sp-4); border-radius: var(--radius-sm); font-size: var(--text-base); font-weight: var(--fw-semibold); color: var(--d-cream); background: var(--d-navy); }
+.site__btn:hover { background: var(--d-navy-2); }
+
+.compare { --pos: 50%; position: relative; margin-top: var(--sp-3); aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-sm); }
+.compare__side { position: absolute; inset: 0; }
+.compare__side--after { clip-path: inset(0 0 0 var(--pos)); }
+.compare__side img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+.compare::after { content: ''; position: absolute; inset-block: 0; left: var(--pos); width: 2px; background: var(--d-cream); translate: -50% 0; }
+.compare__tag { position: absolute; top: var(--sp-2); left: var(--sp-2); padding: 0 var(--sp-2); border-radius: var(--radius-xs); font-weight: var(--fw-medium); color: var(--d-cream); background: var(--d-ink); }
+.compare__side--after .compare__tag { left: auto; right: var(--sp-2); background: var(--d-navy); }
+.compare__handle { position: absolute; z-index: 1; top: 50%; left: var(--pos); width: var(--tap); height: var(--tap); display: grid; place-items: center; border-radius: var(--radius-full); color: var(--d-navy); background: var(--d-cream); translate: -50% -50%; }
+.compare:has(:focus-visible) .compare__handle { outline: 2px solid var(--d-navy); outline-offset: 2px; }
+.compare__range { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+
+
+/* 5. WHATSAPP */
+
+.chat { height: 100%; display: grid; grid-template-rows: auto 1fr auto; color: var(--w-ink); background: var(--w-bg); }
+.chat__top { min-height: 3.75rem; padding-inline: var(--sp-4); display: flex; align-items: center; gap: var(--sp-3); color: var(--w-field); background: var(--w-top); }
+.chat__name { font-size: var(--text-base); font-weight: var(--fw-semibold); }
+.chat__body { padding: var(--sp-4); display: grid; align-content: end; justify-items: end; }
+.chat__bubble { padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm) var(--radius-sm) 0 var(--radius-sm); background: var(--w-bubble); animation: bubble-in 0.35s var(--curve); }
+.chat__write { padding: var(--sp-2) var(--sp-2) var(--sp-3); display: flex; align-items: center; gap: var(--sp-2); }
+.chat__field { flex: 1; min-height: var(--tap); padding: var(--sp-2) var(--sp-4); display: flex; align-items: center; border-radius: 1.375rem; background: var(--w-field); }
+.chat__field--empty { color: var(--w-soft); }
+.chat__send { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; border-radius: var(--radius-full); color: var(--w-field); background: var(--w-send); }
+.chat__send svg { width: var(--sp-5); height: var(--sp-5); }
+.chat__send:enabled:hover { background: var(--w-top); }
+.chat__send:disabled { opacity: 0.5; }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(0.5rem); } }
+
+
+/* 6. EVIDENCIA — carruseles por semana y dos estados de lo mismo
+   En los carruseles, la barra compara sus reproducciones con las del más visto. */
+
+.tries { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-8) var(--sp-4); }
+.tries__item { min-width: 0; font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
+.tries__cover { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+.tries__views { position: relative; margin-top: var(--sp-3); padding-top: var(--sp-3); font-size: var(--text-2xl); font-weight: var(--fw-semibold); line-height: var(--lh-normal); font-variant-numeric: tabular-nums; color: var(--c-ink); }
+.tries__views::before, .tries__views::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: var(--sp-1); border-radius: var(--radius-full); background: var(--c-border-mid); }
+.tries__views::after { width: calc(var(--share) * 100%); background: var(--c-ink-soft); }
+.tries__item--best .tries__views::after { background: var(--c-cyan); }
+.tries__idea { color: var(--c-ink); }
+
+.versus { display: grid; gap: var(--sp-6); }
+.versus__item { min-width: 0; }
+.versus__media { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.versus figcaption { margin-top: var(--sp-3); font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
+.versus figcaption b { display: block; font-size: var(--text-base); font-weight: var(--fw-semibold); color: var(--c-ink); }
+.notice { aspect-ratio: 1280 / 760; padding: var(--sp-6); display: grid; place-content: center; text-align: center; font-size: var(--text-2xl); line-height: var(--lh-normal); border: 1px solid var(--c-border-mid); border-radius: var(--radius); color: var(--c-ink); }
+.pairs .pairs__num { font-size: var(--text-2xl); font-variant-numeric: tabular-nums; }
+
+
+/* 7. VENTANAS */
+
+@media (min-width: 48rem) {
+  .tries { grid-template-columns: repeat(4, 1fr); gap: var(--sp-10) var(--sp-5); }
+  .versus { grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
 }
 
-.site-shot {
-    margin: 0;
-}
-
-.site-shot__image {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--c-border-mid);
-    border-radius: var(--radius-sm);
-}
-
-.site-shot__date {
-    display: block;
-    margin-top: var(--sp-4);
-    font-size: var(--text-sm);
-    font-weight: var(--fw-semibold);
-    color: var(--c-cyan);
-}
-
-.site-shot__caption {
-    margin-top: var(--sp-1);
-    font-size: var(--text-sm);
-    line-height: var(--lh-relaxed);
-    color: var(--c-ink-soft);
-}
-
-/* --- Escritorio y teléfono --- */
-
-.site-devices {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-    gap: var(--sp-6);
-    align-items: start;
-}
-
-/* --- Cronología del proyecto --- */
-
-.case-timeline {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--c-border-mid);
-}
-
-.case-timeline__item {
-    display: grid;
-    grid-template-columns: var(--sp-32) minmax(0, 1fr);
-    gap: var(--sp-6);
-    padding-block: var(--sp-4);
-    border-bottom: 1px solid var(--c-border);
-}
-
-.case-timeline__date {
-    font-size: var(--text-sm);
-    font-weight: var(--fw-semibold);
-    color: var(--c-cyan);
-}
-
-.case-timeline__text {
-    font-size: var(--text-base);
-    line-height: var(--lh-relaxed);
-    color: var(--c-ink-soft);
-}
-
-/* --- Enlace al sitio publicado --- */
-
-.case-live-link {
-    display: inline-block;
-    margin-top: var(--sp-6);
-}
-
-/* --- Nota final y pie --- */
-
-.case-note {
-    padding-block: var(--sp-10);
-    font-size: var(--text-sm);
-    line-height: var(--lh-relaxed);
-    color: var(--c-ink-soft);
-}
-
-.case-footer {
-    padding-block: var(--sp-14);
-    border-top: 1px solid var(--c-border);
-    text-align: center;
-}
-
-.case-footer__text {
-    margin: 0;
-    font-size: var(--text-base);
-    color: var(--c-ink-soft);
-}
-
-@media (max-width: 900px) {
-    .hypothesis-grid--two,
-    .site-evolution {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    /* caso.css baja estos pasos a 12px; aquí se mantiene el mínimo de pantalla */
-    .chapter-step {
-        font-size: var(--text-sm);
-    }
-
-    .site-devices {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .site-devices .site-shot:last-child {
-        max-width: 280px;
-    }
-
-    .case-timeline__item {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--sp-1);
-    }
+@media (min-width: 64rem) {
+  :root { --phone-h: clamp(30rem, var(--play-h), 40rem); }
+  .stage { grid-template: "progress progress progress" auto "intro play ." auto "prop play ." 1fr / minmax(0, 1fr) auto minmax(0, 1fr); row-gap: 0; }
+  .stage__progress { margin-bottom: var(--air-mid); }
+  .stage__origin { max-width: 22rem; margin: var(--sp-6) 0 0; text-align: left; }
 }
