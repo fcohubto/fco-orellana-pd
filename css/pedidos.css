@@ -1,0 +1,202 @@
+/* OLIVA PEDIDOS — equipo, panel, hoja del cuaderno y mapa de pasos.
+   Pasos, instrucción y relato vienen de estudio.css.
+   ================================================ */
+
+
+/* 1. TOKENS */
+
+:root {
+  --team: 2fr 1.2fr 1fr;
+  --duo:  1.35fr 1fr;
+
+  /* Panel: colores del producto */
+  --p-accent:       #3a5468;
+  --p-accent-hover: #33495c;
+  --p-accent-bg:    rgb(58 84 104 / 0.08);
+  --p-accent-bg-2:  rgb(58 84 104 / 0.14);
+  --p-bg:           #f7f5f2;
+  --p-surface:      #ffffff;
+  --p-surface-2:    #efebe5;
+  --p-border:       #e4dfd8;
+  --p-border-mid:   #c9c1b5;
+  --p-text:         #211d17;
+  --p-text-mid:     #5c554d;
+  --p-ok:           #1d7a4e;
+  --p-gap:          clamp(0.75rem, calc(5dvh - 1.45rem), 1.5rem); /* respira más en ventanas altas */
+  --p-radius:       6px;
+  --p-radius-sm:    3px;
+  --font-panel:     'Inter', system-ui, sans-serif;
+
+  /* Equipo */
+  --bezel:         0.625rem;
+  --c-device:      #1b1f24;
+  --c-device-rim:  rgb(255 255 255 / 0.14);
+  --c-device-edge: #c3c8cd;
+  --c-device-low:  #878e95;
+  --c-device-slot: rgb(0 0 0 / 0.22);
+  --shadow-device: 0 1.5rem 2rem -0.75rem rgb(0 0 0 / 0.45);
+
+  /* Hoja */
+  --cell:           0.875rem;
+  --c-sheet:        #f3f1e8;
+  --c-sheet-light:  rgb(255 255 255 / 0.4);
+  --c-sheet-shade:  rgb(0 0 0 / 0.07);
+  --c-sheet-line:   rgb(70 90 120 / 0.16);
+  --c-sheet-margin: rgb(190 60 80 / 0.5);
+  --c-pen:          #24479a;
+  --shadow-sheet:   0 0.125rem 0.25rem rgb(20 24 27 / 0.2), 0 1rem 1.5rem -0.5rem rgb(20 24 27 / 0.35);
+  --font-pen:       'Caveat', 'Segoe Print', cursive;
+  --text-pen:       1.5rem;
+}
+
+
+/* 2. EQUIPO — teléfono en celular, notebook desde 48rem */
+
+.device { width: 100%; max-width: 24rem; }
+.device__screen { padding: var(--sp-2); border-radius: 1.75rem; background: var(--c-device); box-shadow: var(--shadow-device), inset 0 0 0 1px var(--c-device-rim); }
+.device__base { display: none; }
+
+
+/* 3. PANEL — se adapta a su propio ancho, no al de la ventana
+   Peso: 700 el pedido · 600 cliente y acción · 500 dato · 400 apoyo */
+
+.panel, .still { container: panel / inline-size; font-family: var(--font-panel); font-size: var(--text-sm); line-height: var(--lh-base); font-variant-numeric: tabular-nums; color: var(--p-text-mid); background: var(--p-bg); }
+.panel { height: clamp(26rem, calc(100dvh - 17rem), 34rem); overflow: hidden auto; scrollbar-width: none; border-radius: 1.25rem; }
+.panel :focus-visible { outline-color: var(--p-accent); outline-offset: 2px; }
+
+.panel__bar { display: flex; align-items: center; gap: var(--sp-5); padding-inline: var(--sp-5); background: var(--p-surface); border-bottom: 1px solid var(--p-border); }
+.panel__brand { font-size: var(--text-base); font-weight: var(--fw-semibold); color: var(--p-text); }
+.panel__tab { padding-block: var(--sp-3) calc(var(--sp-3) - 3px); border-bottom: 3px solid transparent; }
+.panel__tab--on { font-weight: var(--fw-medium); border-color: var(--p-accent); color: var(--p-text); }
+.panel__user { display: none; margin-left: auto; }
+.panel__main { padding: var(--sp-4) var(--sp-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--p-gap); }
+.panel__title { font-size: var(--text-h3); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: var(--ls-normal); color: var(--p-text); }
+.panel__back { justify-self: start; margin-bottom: calc(var(--sp-2) * -1); color: var(--p-accent-hover); }
+.panel__back:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.panel__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); }
+
+.tally { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border: 1px solid var(--p-border); border-radius: var(--p-radius); overflow: hidden; background: var(--p-border); }
+.tally__item { padding: var(--sp-3) var(--sp-4); background: var(--p-surface); }
+.tally__num { display: block; font-size: var(--text-h3); font-weight: var(--fw-semibold); line-height: var(--lh-snug); color: var(--p-text); }
+
+.group { margin-top: var(--sp-4); }
+.group__title { margin-bottom: var(--sp-2); font-size: var(--text-sm); font-weight: var(--fw-regular); }
+.rows { list-style: none; border: 1px solid var(--p-border); border-radius: var(--p-radius); background: var(--p-surface); overflow: hidden; }
+.rows__item + .rows__item { border-top: 1px solid var(--p-border); }
+.row { width: 100%; padding: var(--sp-3) var(--sp-4); display: grid; grid-template: "client num" "what what" "due due" / 1fr auto; gap: 0 var(--sp-4); align-items: baseline; text-align: left; color: inherit; }
+.row__num { grid-area: num; }
+.row__client { grid-area: client; font-size: var(--text-base); font-weight: var(--fw-semibold); line-height: var(--lh-normal); color: var(--p-text); }
+.row__what { grid-area: what; }
+.row__due { grid-area: due; }
+.row__due--set { font-weight: var(--fw-medium); color: var(--p-text); }
+.row--next { background: var(--p-accent-bg); }
+button.row:hover { background: var(--p-accent-bg-2); }
+
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2) var(--sp-5); }
+.facts__item:first-child { grid-column: 1 / -1; }
+.facts dd { font-weight: var(--fw-medium); color: var(--p-text); }
+
+.track { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); padding: var(--sp-3) var(--sp-5); border: 1px solid var(--p-border); border-radius: var(--p-radius); background: var(--p-surface); }
+.track__step { --line: var(--p-border-mid); min-width: 0; line-height: var(--lh-normal); }
+.track__num { display: flex; align-items: center; }
+.track__num b { flex: none; width: var(--sp-6); height: var(--sp-6); display: grid; place-items: center; border: 1px solid var(--p-border-mid); border-radius: var(--p-radius-sm); font-weight: var(--fw-medium); }
+.track__step:not(:last-child) .track__num::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.track__step--done { --line: var(--p-ok); }
+.track__step--done b { border-color: var(--p-ok); color: var(--p-ok); background: var(--p-surface-2); }
+.track__step--now b { border-color: var(--p-accent); color: var(--p-surface); background: var(--p-accent); }
+.track__name, .track__fact { display: none; }
+
+.next { padding: var(--sp-4) var(--sp-5); display: grid; justify-items: start; gap: var(--sp-1); border: 1px solid var(--p-border); border-left: 3px solid var(--p-accent); border-radius: var(--p-radius); background: var(--p-surface); }
+.panel .next { animation: next-in 0.35s var(--curve); }
+.next__title { font-size: var(--text-2xl); font-weight: var(--fw-semibold); line-height: var(--lh-normal); color: var(--p-text); }
+.next__actions { margin-top: var(--sp-2); display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
+.next__check { min-height: var(--tap); display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); color: var(--p-ok); }
+@keyframes next-in { from { opacity: 0; transform: translateY(0.5rem); } }
+
+.action { min-height: var(--tap); padding: var(--sp-1) var(--sp-4); display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--p-border-mid); border-radius: var(--p-radius); font-weight: var(--fw-medium); color: var(--p-text); background: var(--p-surface); touch-action: manipulation; }
+.action--main { border-color: var(--p-accent); font-weight: var(--fw-semibold); color: var(--p-surface); background: var(--p-accent); }
+button.action:hover { border-color: var(--p-accent); background: var(--p-accent-bg); }
+button.action--main:hover { background: var(--p-accent-hover); }
+
+@container panel (min-width: 40rem) {
+  .panel__user { display: block; }
+  .tally { grid-template-columns: repeat(4, auto); }
+  .row { padding-block: var(--sp-4); grid-template: "num client due" "num what due" / 4rem 1fr auto; }
+  .facts { grid-template-columns: 2fr 1fr 1fr; }
+  .facts__item:first-child { grid-column: auto; }
+  .track__name { display: block; margin-top: var(--sp-2); }
+  .track__fact { display: block; }
+  .track__step--done .track__name { color: var(--p-text); }
+  .track__step--now .track__name { font-weight: var(--fw-semibold); color: var(--p-text); }
+}
+
+
+/* 4. HOJA DEL CUADERNO */
+
+.sheet { position: relative; justify-self: center; width: 100%; max-width: 20rem; margin-top: var(--sp-8); padding: var(--cell) var(--sp-4) var(--cell) calc(var(--cell) * 2.5); overflow: hidden; rotate: -1.4deg; font-family: var(--font-pen); font-size: var(--text-pen); font-weight: var(--fw-medium); line-height: calc(var(--cell) * 2); color: var(--c-pen); box-shadow: var(--shadow-sheet);
+  background:
+    linear-gradient(90deg, transparent calc(var(--cell) * 2 - 1px), var(--c-sheet-margin) 0 calc(var(--cell) * 2), transparent 0),
+    repeating-linear-gradient(var(--c-sheet-line) 0 1px, transparent 1px var(--cell)),
+    repeating-linear-gradient(90deg, var(--c-sheet-line) 0 1px, transparent 1px var(--cell)),
+    linear-gradient(155deg, var(--c-sheet-light), transparent 45%, var(--c-sheet-shade)),
+    var(--c-sheet); }
+.sheet__head { display: flex; justify-content: space-between; }
+.sheet__note { margin-top: var(--cell); }
+.sheet__note::before { content: '-'; position: absolute; left: calc(var(--cell) * 1.1); }
+.sheet__note span { display: block; }
+.pen { font-family: var(--font-pen); font-size: var(--text-pen); font-weight: var(--fw-semibold); line-height: 1.1; color: var(--c-ink); }
+
+
+/* 5. MAPA DE PASOS — arriba lo que escribí, abajo en qué se convirtió */
+
+.flow { display: grid; grid-template: "panel map" auto "list list" auto / auto 1fr; gap: var(--sp-5) var(--sp-4); line-height: var(--lh-normal); }
+.flow__label { font-size: var(--text-sm); font-weight: var(--fw-medium); color: var(--c-accent-text); }
+.flow__label--map { grid-area: map; }
+.flow__label--panel { grid-area: panel; }
+.flow__list { grid-area: list; list-style: none; }
+.flow__step { display: grid; grid-template: "num name" auto "num map" 1fr / var(--sp-6) 1fr; gap: 0 var(--sp-4); }
+.flow__num { grid-area: num; display: flex; flex-direction: column; align-items: center; }
+.flow__num b { flex: none; width: var(--sp-6); height: var(--sp-6); display: grid; place-items: center; border-radius: var(--p-radius-sm); font-family: var(--font-panel); font-size: var(--text-sm); font-weight: var(--fw-semibold); color: var(--p-surface); background: var(--p-accent); }
+.flow__step:not(:last-child) .flow__num::after { content: ''; flex: 1; min-width: 1px; min-height: 1px; background: var(--c-border-mid); }
+.flow__name { grid-area: name; font-weight: var(--fw-semibold); line-height: var(--lh-base); color: var(--c-ink); }
+.flow__map { grid-area: map; padding-bottom: var(--sp-5); font-size: var(--text-sm); color: var(--c-ink-soft); }
+.flow__map span { display: block; }
+.flow__option { padding-left: var(--sp-3); }
+
+
+/* 6. PIEZAS DEL PANEL EN EL RELATO */
+
+.still { padding: var(--sp-5); border-radius: var(--radius); box-shadow: 0 0 0 1px var(--c-border); }
+.still--one { max-width: 40rem; }
+
+
+/* 7. VENTANAS */
+
+@media (min-width: 48rem) {
+  .device { max-width: 46rem; }
+  .device__screen { margin-inline: var(--sp-4); padding: var(--bezel); border-radius: var(--radius) var(--radius) 0 0; box-shadow: inset 0 0 0 1px var(--c-device-rim); }
+  .device__base { display: block; height: var(--sp-4); border-radius: 0 0 1rem 1rem; background: linear-gradient(var(--c-device-edge), var(--c-device-low)); box-shadow: var(--shadow-device); }
+  .device__base::before { content: ''; display: block; width: 6rem; height: 0.375rem; margin-inline: auto; border-radius: 0 0 var(--radius-xs) var(--radius-xs); background: var(--c-device-slot); }
+  .panel { height: 29rem; border-radius: var(--radius-xs); }
+
+  .flow { grid-template: "map" "list" "panel" / minmax(0, 1fr); gap: var(--sp-4); }
+  .flow__list { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto auto auto; }
+  .flow__step { grid-row: span 3; grid-template: subgrid / minmax(0, 1fr); grid-template-areas: "map" "num" "name"; gap: var(--sp-4); }
+  .flow__num { flex-direction: row; }
+  .flow__map { padding: 0 var(--sp-3) 0 0; }
+  .flow__name { padding-right: var(--sp-3); line-height: var(--lh-normal); }
+}
+
+@media (min-width: 64rem) {
+  .stage { grid-template: "progress progress" auto "intro play" auto "prop play" 1fr / 17rem minmax(0, 1fr); row-gap: 0; }
+  .stage__progress { margin-bottom: var(--air-mid); }
+  .device { max-width: none; }
+  .panel { height: clamp(26rem, calc(var(--play-h) - 2 * var(--bezel) - var(--sp-4)), 36rem); }
+  .sheet { align-self: stretch; height: 0; min-height: 100%; margin-top: 0; }
+  .stage__intro { margin-bottom: var(--sp-6); }
+}
+
+/* Ventanas bajas: la hoja muestra solo las notas que caben completas */
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .sheet__note:last-child { display: none; }
+}

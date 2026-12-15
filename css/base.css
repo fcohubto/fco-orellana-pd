@@ -118,6 +118,7 @@
 
   /* Layout */
   --max-w:  1100px;
+  --gutter: var(--sp-6);
   --nav-h:  64px;
 }
 
@@ -207,7 +208,7 @@ strong {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding-inline: var(--sp-6);
+  padding-inline: var(--gutter);
 }
 
 
@@ -624,7 +625,7 @@ html[data-theme="light"] .icon-moon { display: none; }
   .desktop-nav { display: none; }
   .menu-toggle { display: flex; }
 
-  .container { padding-inline: var(--sp-5); }
+  :root { --gutter: var(--sp-5); }
 }
 
 

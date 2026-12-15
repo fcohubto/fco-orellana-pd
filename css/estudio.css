@@ -1,0 +1,211 @@
+/* CASO DE ESTUDIO — base común
+   Orden de carga: base.css (sitio) · estudio.css (todo caso) · [caso].css (solo su producto y su evidencia).
+   Un caso ajusta esta base cambiando sus tokens, no sobrescribiendo sus reglas.
+   ================================================ */
+
+
+/* 1. TOKENS */
+
+:root {
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --max-w:  calc(80rem + 2 * var(--gutter));
+
+  --w-read:    62ch;
+  --w-index:   12rem;
+  --tap:       2.75rem;
+  --lh-base:   1.5;
+  --curve:     cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Alto del producto: lo que queda de la ventana tras menú, pasos y aire */
+  --air-top: clamp(1.5rem, calc(10dvh - 2.6rem), 3.5rem);
+  --air-mid: clamp(2rem, calc(12dvh - 3.2rem), 4.5rem);
+  --play-h:  calc(100dvh - 10rem - var(--air-top) - var(--air-mid));
+
+  /* Columnas que define cada caso */
+  --team:       repeat(4, 1fr);
+  --duo:        1fr 1fr;
+  --gap-figure: var(--sp-8);
+
+  --c-accent-text: var(--c-cyan);
+
+  /* Globo: igual en claro y oscuro, siempre va junto al producto */
+  --c-tip:      #eaf5f6;
+  --c-tip-line: #b4d6db;
+  --c-tip-soft: #3f6870;
+  --c-tip-ink:  #0f3a43;
+  --shadow-tip: 0 0.5rem 1rem -0.375rem rgb(15 58 67 / 0.22);
+}
+html[data-theme="light"] {
+  --c-accent-text: var(--c-cyan-dark);
+}
+
+
+/* 2. ESCENARIO — intro, pasos, producto y objeto de apoyo */
+
+main { overflow-x: clip; }
+[hidden] { display: none !important; }
+
+.stage {
+  display: grid;
+  grid-template: "title" "progress" "play" "text" "prop" / minmax(0, 1fr);
+  gap: var(--sp-3);
+  padding-block: var(--sp-4) var(--sp-10);
+}
+.stage__intro { display: contents; }
+.stage__progress { grid-area: progress; }
+.stage__play { grid-area: play; position: relative; display: grid; justify-items: center; }
+.stage__prop { grid-area: prop; }
+
+.stage__title { grid-area: title; text-align: center; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--fw-semibold); line-height: var(--lh-snug); letter-spacing: var(--ls-normal); color: var(--c-ink); }
+.stage__text { grid-area: text; max-width: 34rem; margin: var(--sp-6) auto 0; text-align: center; line-height: var(--lh-base); text-wrap: pretty; color: var(--c-ink-soft); }
+.stage__restart { display: none; }
+.stage__restart:disabled { visibility: hidden; }
+
+
+/* 3. PASOS — muestran lo elegido y permiten volver */
+
+.steps { width: 100%; max-width: 32rem; margin-inline: auto; list-style: none; display: grid; grid-template-columns: 1.15fr repeat(4, 1fr); gap: var(--sp-2); }
+.step { position: relative; width: 100%; min-height: var(--tap); padding-top: var(--sp-4); display: flex; flex-direction: column; text-align: left; font-size: var(--text-sm); line-height: var(--lh-normal); color: var(--c-ink-soft); }
+.step::before, .step::after { content: ''; position: absolute; inset: 0 0 auto; height: var(--sp-1); border-radius: var(--radius-full); background: var(--c-border-mid); }
+.step::after { background: var(--c-cyan); transform: scaleX(var(--fill, 0)); transform-origin: left; transition: transform 0.4s var(--curve); }
+.step__value { font-weight: var(--fw-bold); letter-spacing: var(--ls-normal); white-space: nowrap; color: var(--c-ink); }
+.step--done .step__name { display: none; }
+.step--now .step__name { font-weight: var(--fw-bold); color: var(--c-ink); }
+.step:disabled { cursor: default; }
+.step:enabled:hover .step__value { color: var(--c-cyan); }
+
+
+/* 4. INSTRUCCIÓN — texto sobre el producto; en escritorio, globo junto a lo que hay que tocar */
+
+.hint { min-height: 3.5rem; padding-block: var(--sp-2); display: grid; place-content: center; text-align: center; line-height: var(--lh-normal); color: var(--c-ink-soft); }
+.hint__act { font-size: var(--text-2xl); font-weight: var(--fw-semibold); text-wrap: balance; color: var(--c-ink); }
+.hint__act::first-letter { text-transform: uppercase; }
+.hint__link { justify-self: center; margin-top: var(--sp-1); font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 0.2em; }
+.hint--new { animation: hint-in 0.35s var(--curve); }
+@keyframes hint-in { from { opacity: 0; } }
+
+
+/* 5. RELATO — escala: sección 40, titular 32, destacado 20, texto 16, apoyo 14 */
+
+.process { scroll-margin-top: calc(var(--nav-h) - var(--sp-6)); padding-block: var(--sp-12) var(--sp-16); border-top: 1px solid var(--c-border); }
+.process__title { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: var(--ls-snug); color: var(--c-ink); }
+
+.team { margin-top: var(--sp-8); display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); line-height: var(--lh-base); }
+.team dt { font-size: var(--text-sm); color: var(--c-ink-soft); }
+.team dd { margin-top: var(--sp-1); color: var(--c-ink); }
+
+.story { margin-top: var(--sp-10); }
+
+
+/* 6. ÍNDICE — barra superior en celular, columna fija en escritorio */
+
+.index { position: sticky; z-index: 5; top: calc(var(--nav-h) + 1px); margin-inline: calc(var(--gutter) * -1); padding: var(--sp-3) var(--gutter) var(--sp-1); background: var(--c-night); border-bottom: 1px solid var(--c-border); }
+.index__now { font-weight: var(--fw-bold); line-height: var(--lh-normal); color: var(--c-ink); }
+.index__list { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-1); }
+.index__link { position: relative; display: block; height: var(--sp-8); }
+.index__link::before, .index__link::after { content: ''; position: absolute; top: var(--sp-3); left: 0; right: 0; height: var(--sp-1); border-radius: var(--radius-full); background: var(--c-border-mid); }
+.index__link::after { background: var(--c-cyan); transform: scaleX(var(--fill, 0)); transform-origin: left; }
+.index__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+
+/* 7. CAPÍTULO — lo que no es texto es evidencia y lleva --gap-figure */
+
+.chapter { scroll-margin-top: calc(var(--nav-h) + var(--sp-16)); min-width: 0; padding-top: var(--sp-12); }
+.chapter + .chapter { margin-top: var(--sp-12); border-top: 1px solid var(--c-border-mid); }
+.chapter > * + * { margin-top: var(--gap-figure); }
+.chapter__title { font-family: var(--font-display); font-size: var(--text-h3); font-weight: var(--fw-semibold); line-height: var(--lh-snug); letter-spacing: var(--ls-snug); text-wrap: balance; color: var(--c-ink); }
+.chapter > .chapter__with { margin-top: var(--sp-2); font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
+.chapter > .chapter__text { max-width: var(--w-read); margin-top: var(--sp-6); line-height: var(--lh-relaxed); text-wrap: pretty; color: var(--c-ink); }
+.chapter > .chapter__text + .chapter__text { margin-top: var(--sp-4); }
+.chapter > .chapter__note { margin-top: var(--sp-4); font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
+
+
+/* 8. EVIDENCIA COMÚN — cita, tabla y dúo (pieza con su explicación) */
+
+.voice { max-width: 40rem; padding-left: var(--sp-5); border-left: 3px solid var(--c-cyan); }
+.voice__text { font-size: var(--text-2xl); line-height: var(--lh-base); text-wrap: pretty; color: var(--c-ink); }
+.voice__who { margin-top: var(--sp-2); font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
+.voice__who a { text-decoration: underline; text-underline-offset: 0.2em; color: var(--c-ink); }
+
+.pairs { width: 100%; border-collapse: collapse; line-height: var(--lh-normal); }
+.pairs :is(th, td) { padding: var(--sp-4) var(--sp-4) var(--sp-4) 0; text-align: left; vertical-align: middle; }
+.pairs :is(th, td):last-child { padding-right: 0; }
+.pairs thead th { padding-block: 0 var(--sp-3); font-size: var(--text-sm); font-weight: var(--fw-regular); color: var(--c-ink-soft); }
+.pairs tbody tr { border-top: 1px solid var(--c-border-mid); }
+.pairs tbody th { font-weight: var(--fw-semibold); color: var(--c-ink); }
+.pairs td { color: var(--c-ink-soft); }
+.pairs .pairs__key { font-weight: var(--fw-medium); color: var(--c-ink); }
+
+.duo { display: grid; gap: var(--sp-6); align-items: center; }
+.duo__title { margin-bottom: var(--sp-2); font-size: var(--text-2xl); font-weight: var(--fw-semibold); line-height: var(--lh-normal); color: var(--c-ink); }
+.duo__text { max-width: 46ch; line-height: var(--lh-relaxed); text-wrap: pretty; color: var(--c-ink-soft); }
+
+.case-nav { border-top: 1px solid var(--c-border); }
+
+
+/* 9. VENTANAS */
+
+@media (max-width: 47.99rem) and (max-height: 50rem) {
+  .stage { gap: var(--sp-2); padding-top: var(--sp-3); }
+  .hint { min-height: 3rem; }
+}
+@media (max-width: 63.99rem) and (min-height: 50.01rem) {
+  .stage { gap: var(--sp-4); padding-top: var(--sp-6); }
+}
+
+@media (min-width: 64rem) {
+  :root { --gap-figure: var(--sp-10); }
+
+  .stage { min-height: calc(100dvh - var(--nav-h) - 1px); align-items: start; gap: var(--air-mid) var(--sp-16); padding-block: var(--air-top) var(--sp-8); }
+  .stage__intro { grid-area: intro; display: block; }
+  .stage__title { text-align: left; font-size: var(--text-h2); letter-spacing: var(--ls-snug); }
+  .stage__text { max-width: 22rem; margin: var(--sp-4) 0 0; text-align: left; line-height: var(--lh-relaxed); }
+  .stage__progress { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: var(--sp-12); }
+  .stage__restart { display: inline-flex; }
+
+  .steps { max-width: none; grid-template-columns: repeat(5, 1fr); gap: var(--sp-4); }
+  .step { min-height: 3.75rem; }
+  .step--done .step__name { display: block; }
+  .step__value { font-size: var(--text-2xl); }
+
+  .hint { position: absolute; z-index: 2; left: var(--x, 0); top: var(--y, 50%); width: max-content; min-height: 0; padding: var(--sp-2) var(--sp-4); text-align: left; font-size: var(--text-sm); line-height: var(--lh-base); border: 1px solid var(--c-tip-line); border-radius: var(--radius-sm); color: var(--c-tip-soft); background: var(--c-tip); box-shadow: var(--shadow-tip); }
+  .hint__act { font-size: var(--text-sm); color: var(--c-tip-ink); }
+  .hint__link { justify-self: start; margin-top: 0; }
+  .hint::after { content: ''; position: absolute; width: var(--sp-3); height: var(--sp-3); border: 1px solid var(--c-tip-line); border-left-color: transparent; border-bottom-color: transparent; background: linear-gradient(to top right, transparent 50%, var(--c-tip) 50%); translate: -50% -50%; rotate: var(--tip-turn); }
+  .hint--away { visibility: hidden; }
+  .hint[data-side="left"] { --tip-turn: 45deg; translate: -100% -50%; }
+  .hint[data-side="left"]::after { top: 50%; left: 100%; }
+  .hint[data-side="right"] { --tip-turn: 225deg; translate: 0 -50%; }
+  .hint[data-side="right"]::after { top: 50%; left: 0; }
+  .hint[data-side="top"] { --tip-turn: 135deg; grid-auto-flow: column; gap: var(--sp-2); translate: -100% -100%; }
+  .hint[data-side="top"]::after { top: 100%; left: calc(100% - var(--sp-12)); }
+
+  .process { padding-block: var(--sp-20) var(--sp-24); }
+  .process__title { font-size: var(--text-4xl); }
+  .team { margin-top: var(--sp-10); grid-template-columns: var(--team); gap: var(--sp-10); }
+
+  .story { margin-top: var(--sp-20); display: grid; grid-template-columns: var(--w-index) minmax(0, 1fr); gap: var(--sp-20); align-items: start; }
+  .index { top: calc(var(--nav-h) + var(--sp-10)); margin: 0; padding: 0; background: none; border: 0; }
+  .index__now { display: none; }
+  .index__list { grid-template-columns: 1fr; }
+  .index__link { height: auto; padding: var(--sp-3) 0 var(--sp-3) var(--sp-5); line-height: var(--lh-normal); color: var(--c-ink-soft); transition: color var(--ease); }
+  .index__link:hover { color: var(--c-ink); }
+  .index__link--now { font-weight: var(--fw-bold); color: var(--c-ink); }
+  .index__link::before, .index__link::after { top: 0; bottom: 0; right: auto; width: 3px; height: auto; border-radius: 0; }
+  .index__link::after { transform: scaleY(var(--fill, 0)); transform-origin: top; }
+  .index__name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+
+  .chapter { scroll-margin-top: calc(var(--nav-h) + var(--sp-10)); }
+  .chapter:first-child { padding-top: 0; }
+  .chapter + .chapter { margin-top: var(--sp-20); padding-top: var(--sp-20); scroll-margin-top: calc(var(--nav-h) - var(--sp-10)); }
+  .chapter__title { font-size: var(--text-3xl); }
+  .pairs tbody th { font-size: var(--text-2xl); }
+  .duo { grid-template-columns: var(--duo); gap: var(--sp-10); }
+}
+
+
+/* 10. MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}

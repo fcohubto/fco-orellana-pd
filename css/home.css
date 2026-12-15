@@ -63,7 +63,6 @@ main { word-spacing: 0.06em; }
 .project__desc { margin-top: var(--sp-3); max-width: 42rem; line-height: var(--lh-base); text-wrap: pretty; color: var(--c-ink); }
 .project__more { display: inline-block; margin-top: var(--sp-5); font-size: var(--text-sm); font-weight: var(--fw-semibold); line-height: var(--lh-base); color: var(--c-link); text-decoration: underline transparent; text-underline-offset: 0.3em; transition: text-decoration-color var(--ease-base); }
 .project__result { display: block; }
-.project__soon { font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
 .project__btn { color: var(--c-ink); }
 .project:hover .project__btn { color: var(--c-link); border-color: currentColor; }
 

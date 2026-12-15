@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oliva Pedidos | fcoux.pd</title>
+  <meta name="description" content="Panel de pedidos para una fábrica que los anotaba en un cuaderno. Pruébalo y mira cómo se hizo: levantamiento, flujo, diseño y entrega.">
+  <meta property="og:title" content="Oliva Pedidos | Francisco Orellana">
+  <meta property="og:description" content="Panel de pedidos para una fábrica que los anotaba en un cuaderno. Pruébalo y mira cómo se hizo: levantamiento, flujo, diseño y entrega.">
+  <meta property="og:image" content="https://fcohubto.github.io/fco-orellana-pd/media/preview.jpg">
+  <meta property="og:url" content="https://fcohubto.github.io/fco-orellana-pd/html/pedidos.html">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/estudio.css">
+  <link rel="stylesheet" href="../css/pedidos.css">
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+    <header class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="../index.html" class="logo"><strong>fcoux</strong>.pd</a>
+            <nav class="nav-links desktop-nav">
+                <a href="../index.html#about">Resume</a>
+                <a href="../index.html#projects">Casos de Estudio</a>
+                <a href="../index.html#contact">Contacto</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Activar modo claro">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="../index.html#about">Resume</a>
+            <a href="../index.html#projects">Casos de Estudio</a>
+            <a href="../index.html#contact">Contacto</a>
+        </nav>
+    </header>
+
+  <main>
+    <section class="stage container" aria-label="Prueba el panel">
+      <header class="stage__intro">
+        <h1 class="stage__title">Oliva Pedidos</h1>
+        <p class="stage__text">Creacort fabrica y afila herramientas de corte, y anotaba sus pedidos en un cuaderno. Diseñé este panel para que cada pedido muestre qué le falta.</p>
+      </header>
+
+      <div class="stage__progress">
+        <ol class="steps" id="steps"></ol>
+        <button class="btn btn-outline stage__restart" id="restart" type="button">Llevar otro pedido</button>
+      </div>
+
+      <div class="stage__play">
+        <p class="hint" id="hint" aria-live="polite"></p>
+        <div class="device">
+          <div class="device__screen"><div class="panel" id="panel"></div></div>
+          <div class="device__base" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <figure class="sheet stage__prop" id="sheet" aria-label="Hoja del cuaderno, recreada"></figure>
+    </section>
+
+    <section class="process" id="proceso">
+      <div class="container">
+        <h2 class="process__title">Cómo se hizo</h2>
+        <dl class="team">
+          <div><dt>Mi parte</dt><dd>Levantamiento, flujo, diseño y validación. El código lo escribió la IA, guiada por OLIVA, mi método de trabajo, y validé cada paso.</dd></div>
+          <div><dt>Cliente</dt><dd>Creacort, fábrica de herramientas de corte</dd></div>
+          <div><dt>Duración</dt><dd>12 días, del mapa a la entrega</dd></div>
+        </dl>
+
+        <div class="story">
+          <nav class="index" id="index" aria-label="Pasos del proyecto">
+            <p class="index__now" id="index-now" aria-hidden="true"></p>
+            <ol class="index__list">
+              <li><a class="index__link" href="#investigar"><span class="index__name">Investigar</span></a></li>
+              <li><a class="index__link" href="#definir"><span class="index__name">Definir</span></a></li>
+              <li><a class="index__link" href="#disenar"><span class="index__name">Diseñar y probar</span></a></li>
+              <li><a class="index__link" href="#entregar"><span class="index__name">Entregar</span></a></li>
+              <li><a class="index__link" href="#resultado"><span class="index__name">Resultado</span></a></li>
+            </ol>
+          </nav>
+          <div class="story__body">
+        <article class="chapter" id="investigar">
+            <h3 class="chapter__title">"No la encuentro"</h3>
+            <p class="chapter__with">En una llamada con Creacort</p>
+            <p class="chapter__text">Me decían que no necesitaban ordenar ni automatizar nada. En plena llamada, alguien pidió los datos de un cliente. Los buscaron en el cuaderno cerca de dos minutos y no aparecieron. Ahí les dije: "Esto necesitan ustedes".</p>
+            <p class="chapter__text">El cuaderno decía qué había que hacer, pero no en qué iba cada pedido.</p>
+            <table class="pairs">
+              <thead><tr><th scope="col">Si preguntan</th><th scope="col">La hoja del cuaderno</th><th scope="col">El panel</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">¿Qué pidió?</th><td><span class="pen">20 fresas de 12 mm</span></td><td class="pairs__key">Fresa de micrograno de 12 mm, 20 unidades</td></tr>
+                <tr><th scope="row">¿En qué va?</th><td>No lo dice</td><td class="pairs__key">Cobro y despacho</td></tr>
+                <tr><th scope="row">¿Qué falta?</th><td>No lo dice</td><td class="pairs__key">Falta despachar</td></tr>
+                <tr><th scope="row">¿Para cuándo es?</th><td>No lo dice</td><td class="pairs__key">Vence en 12 días</td></tr>
+              </tbody>
+            </table>
+        </article>
+
+        <article class="chapter" id="definir">
+            <h3 class="chapter__title">Cinco pasos antes de la primera pantalla</h3>
+            <p class="chapter__with">Con Creacort</p>
+            <p class="chapter__text">Después de la llamada mapeé cómo se mueve un pedido en el taller y se lo mandé. Cada paso de ese mapa es hoy un paso del panel.</p>
+            <div class="flow">
+              <p class="flow__label flow__label--map">Mi mapa</p>
+              <ol class="flow__list">
+                <li class="flow__step"><p class="flow__map"><span>Llega el pedido</span></p><span class="flow__num" aria-hidden="true"><b>1</b></span><p class="flow__name">Llegó el pedido</p></li>
+                <li class="flow__step"><p class="flow__map"><span>se hace OC o factura</span></p><span class="flow__num" aria-hidden="true"><b>2</b></span><p class="flow__name">OC o factura</p></li>
+                <li class="flow__step"><p class="flow__map"><span>se compra material</span><span class="flow__option">se busca stock</span><span class="flow__option">se compra</span></p><span class="flow__num" aria-hidden="true"><b>3</b></span><p class="flow__name">Material</p></li>
+                <li class="flow__step"><p class="flow__map"><span>se hace la pega</span></p><span class="flow__num" aria-hidden="true"><b>4</b></span><p class="flow__name">Producción</p></li>
+                <li class="flow__step"><p class="flow__map"><span>se cobra</span><span>se despacha</span></p><span class="flow__num" aria-hidden="true"><b>5</b></span><p class="flow__name">Cobro y despacho</p></li>
+              </ol>
+              <p class="flow__label flow__label--panel">El panel</p>
+            </div>
+            <figure class="voice">
+              <blockquote class="voice__text">Sí, algo así para ordenar nuestros trabajos que nos van llegando.</blockquote>
+              <figcaption class="voice__who">Creacort, al recibir el mapa</figcaption>
+            </figure>
+        </article>
+
+        <article class="chapter" id="disenar">
+            <h3 class="chapter__title">El panel habla como el taller</h3>
+            <p class="chapter__with">Con Creacort, en reunión</p>
+            <p class="chapter__text">En el mapa escribí "se hace la pega", y el botón dice "Pega terminada". Cada pedido muestra un solo paso siguiente, con los botones que corresponden.</p>
+            <div class="still still--one" data-still="pega"></div>
+            <div class="duo">
+              <div class="still" data-still="plazo"></div>
+              <div>
+                <h4 class="duo__title">El plazo quedó opcional</h4>
+                <p class="duo__text">Al recibir un pedido todavía no se sabe la fecha. El panel la muestra cuando existe y no obliga a inventarla.</p>
+              </div>
+            </div>
+        </article>
+
+        <article class="chapter" id="entregar">
+            <h3 class="chapter__title">Nada que no fuera necesario</h3>
+            <p class="chapter__with">En el sitio que Creacort ya tenía</p>
+            <p class="chapter__text">El panel vive en su propia web y lo entregué con un manual. Tan importante como lo que hace fue decidir lo que no hace.</p>
+            <table class="pairs">
+              <thead><tr><th scope="col">Lo que hace</th><th scope="col">Lo que quedó fuera</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Registra las facturas y avisa cuándo vencen</th><td>Emitirlas desde el panel</td></tr>
+                <tr><th scope="row">Guarda la orden de compra en el pedido</th><td>Leerla con IA, que sumaba un costo por uso</td></tr>
+                <tr><th scope="row">Se abre desde creacort.cl</th><td>Otra plataforma y otra mensualidad</td></tr>
+              </tbody>
+            </table>
+        </article>
+
+        <article class="chapter" id="resultado">
+            <h3 class="chapter__title">Los pedidos nuevos ya no van al cuaderno</h3>
+            <p class="chapter__with">Más de un mes en uso</p>
+            <p class="chapter__text">Diez días después de la entrega, el cliente confirmó que todo pedido nuevo entra por el panel. Los pasos le hacían sentido y no le faltaba ningún campo.</p>
+            <figure class="voice">
+              <blockquote class="voice__text">El sistema anda perfecto, ningún problema.</blockquote>
+              <figcaption class="voice__who">Creacort, diciembre de 2026</figcaption>
+            </figure>
+        </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <nav class="breadcrumb-nav case-nav" aria-label="Navegación entre casos">
+        <div class="container">
+            <div class="case-nav-track">
+                <a href="restaurante.html" class="case-nav-prev" aria-label="Caso anterior: Pago en Restaurantes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    <span class="case-nav-label">Pago en Restaurantes</span>
+                </a>
+                <span class="case-nav-identity">Caso 2 de 7</span>
+                <a href="ecosistemas.html" class="case-nav-next" aria-label="Caso siguiente: Ecosistema POS">
+                    <span class="case-nav-label">Ecosistema POS</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+  <footer>
+    <p>Recreación del panel. Los clientes y pedidos son ficticios.</p>
+    <p>© 2026 Francisco Orellana, fcoux.pd · Santiago, Chile.</p>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/pedidos.js"></script>
+</body>
+</html>

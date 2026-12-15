@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Roboto:wght@500&family=Sometype+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/estudio.css">
   <link rel="stylesheet" href="../css/pos.css">
   <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
@@ -44,17 +45,17 @@
 
   <main>
     <section class="stage container" aria-label="Prueba el terminal">
-      <div class="progress">
+      <header class="stage__intro">
+        <h1 class="stage__title">Pago en Restaurantes</h1>
+        <p class="stage__text">Antes, el garzón sacaba el cálculo a mano en cada mesa. Diseñé esta función de Transbank para que lo haga el terminal.</p>
+      </header>
+
+      <div class="stage__progress">
         <ol class="steps" id="steps"></ol>
-        <button class="btn btn-outline progress__restart" id="restart" type="button">Dividir otra cuenta</button>
+        <button class="btn btn-outline stage__restart" id="restart" type="button">Dividir otra cuenta</button>
       </div>
 
-      <div class="intro">
-        <h1 class="intro__title">Pago en Restaurantes</h1>
-        <p class="intro__text">Antes, el garzón sacaba el cálculo a mano en cada mesa. Diseñé esta función de Transbank para que lo haga el terminal.</p>
-      </div>
-
-      <div class="play">
+      <div class="stage__play">
         <p class="hint" id="hint" aria-live="polite"></p>
         <div class="pos" id="pos">
           <div class="pos__slip" aria-hidden="true"></div>
@@ -128,7 +129,7 @@
         </div>
       </div>
 
-      <div class="receipt" role="group" aria-label="Cuenta de la mesa">
+      <div class="receipt stage__prop" role="group" aria-label="Cuenta de la mesa">
         <svg class="receipt__filter" aria-hidden="true" focusable="false">
           <filter id="ink" x="-2%" y="-2%" width="104%" height="104%">
             <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="grain"/>
@@ -155,23 +156,23 @@
           <nav class="index" id="index" aria-label="Pasos del proyecto">
             <p class="index__now" id="index-now" aria-hidden="true"></p>
             <ol class="index__list">
-              <li><a class="index__link" href="#investigar"><span>Investigar</span></a></li>
-              <li><a class="index__link" href="#definir"><span>Definir</span></a></li>
-              <li><a class="index__link" href="#disenar"><span>Diseñar y probar</span></a></li>
-              <li><a class="index__link" href="#entregar"><span>Entregar</span></a></li>
-              <li><a class="index__link" href="#resultado"><span>Resultado</span></a></li>
+              <li><a class="index__link" href="#investigar"><span class="index__name">Investigar</span></a></li>
+              <li><a class="index__link" href="#definir"><span class="index__name">Definir</span></a></li>
+              <li><a class="index__link" href="#disenar"><span class="index__name">Diseñar y probar</span></a></li>
+              <li><a class="index__link" href="#entregar"><span class="index__name">Entregar</span></a></li>
+              <li><a class="index__link" href="#resultado"><span class="index__name">Resultado</span></a></li>
             </ol>
           </nav>
           <div class="story__body">
-        <article class="chapter" id="investigar" data-step="Investigar">
+        <article class="chapter" id="investigar">
             <h3 class="chapter__title">Fui a los restaurantes a la hora de almuerzo</h3>
             <p class="chapter__with">Con administradores, garzones, cajeros y clientes</p>
-            <p>Visité 5 comercios de la Región Metropolitana, lunes y viernes entre las 12:00 y las 15:00, e hice 5 entrevistas en profundidad. Dividir una cuenta podía retener el terminal en una mesa hasta 15 minutos.</p>
-            <blockquote class="voice">
-              <p>Hay muchos errores al procesar pagos divididos, y a veces se pierden propinas o falta plata al cerrar el turno.</p>
-              <footer>Miguel, 35 años, garzón y cajero</footer>
-            </blockquote>
-            <p>Con eso mapeé la visita completa en 10 etapas, desde que el grupo llega hasta que se va. Aparecieron cinco dudas, y cada una terminó resuelta en el POS.</p>
+            <p class="chapter__text">Visité 5 comercios de la Región Metropolitana, lunes y viernes entre las 12:00 y las 15:00, e hice 5 entrevistas en profundidad. Dividir una cuenta podía retener el terminal en una mesa hasta 15 minutos.</p>
+            <figure class="voice">
+              <blockquote class="voice__text">Hay muchos errores al procesar pagos divididos, y a veces se pierden propinas o falta plata al cerrar el turno.</blockquote>
+              <figcaption class="voice__who">Miguel, 35 años, garzón y cajero</figcaption>
+            </figure>
+            <p class="chapter__text">Con eso mapeé la visita completa en 10 etapas, desde que el grupo llega hasta que se va. Aparecieron cinco dudas, y cada una terminó resuelta en el POS.</p>
             <table class="pairs">
               <thead><tr><th scope="col">La duda en la mesa</th><th scope="col">La respuesta en el POS</th></tr></thead>
               <tbody>
@@ -184,10 +185,10 @@
             </table>
         </article>
 
-        <article class="chapter" id="definir" data-step="Definir">
+        <article class="chapter" id="definir">
             <h3 class="chapter__title">¿Y si la última tarjeta no tiene fondos?</h3>
             <p class="chapter__with">Con el PO, desarrollo, QA y el PM de pagos presenciales</p>
-            <p>Fue lo más discutido del proyecto. En montos específicos, el último paga lo que resta. Si su tarjeta se rechaza, los demás ya pagaron y la cuenta queda abierta. Revisé ese y los otros casos de borde uno por uno con desarrollo y QA.</p>
+            <p class="chapter__text">Fue lo más discutido del proyecto. En montos específicos, el último paga lo que resta. Si su tarjeta se rechaza, los demás ya pagaron y la cuenta queda abierta. Revisé ese y los otros casos de borde uno por uno con desarrollo y QA.</p>
             <ol class="strip">
               <li><div class="plate" aria-hidden="true"><div class="screen" data-screen="last"></div></div><p>El último paga los $44.000 que restan.</p></li>
               <li><div class="plate" aria-hidden="true"><div class="screen" data-screen="rejected"></div></div><p>La tarjeta se rechaza. El POS avisa y pide continuar.</p></li>
@@ -195,10 +196,10 @@
             </ol>
         </article>
 
-        <article class="chapter" id="disenar" data-step="Diseñar y probar">
+        <article class="chapter" id="disenar">
             <h3 class="chapter__title">Que se sintiera como el POS de siempre</h3>
             <p class="chapter__with">Con el equipo de diseño y usuarios, en grupos de 8</p>
-            <p>Hicimos pruebas en vivo con prototipos de Figma, y cambiaron dos cosas: las palabras clave, y los pasos, que se acercaron al flujo que los garzones ya conocían.</p>
+            <p class="chapter__text">Hicimos pruebas en vivo con prototipos de Figma, y cambiaron dos cosas: las palabras clave, y los pasos, que se acercaron al flujo que los garzones ya conocían.</p>
             <table class="pairs">
               <thead><tr><th scope="col">Palabra elegida</th><th scope="col">Descartada</th><th scope="col">Efectividad</th></tr></thead>
               <tbody>
@@ -206,23 +207,23 @@
                 <tr><th scope="row">Específicos</th><td><s>Parecidos</s></td><td>90%</td></tr>
               </tbody>
             </table>
-            <div class="limit">
+            <div class="duo">
               <figure class="ruler" aria-label="Pantalla de 21 caracteres de ancho por 6 líneas de alto">
                 <span class="ruler__x">21 caracteres</span>
                 <span class="ruler__y">6 líneas</span>
                 <div class="plate" aria-hidden="true"><div class="screen" data-screen="limit"></div></div>
               </figure>
               <div>
-                <h4 class="limit__title">Todo tenía que caber aquí</h4>
-                <p>Podíamos pedir una excepción técnica para tener más espacio. Preferí diseñar dentro del límite: quedó más simple de usar y más rápido de implementar.</p>
+                <h4 class="duo__title">Todo tenía que caber aquí</h4>
+                <p class="duo__text">Podíamos pedir una excepción técnica para tener más espacio. Preferí diseñar dentro del límite: quedó más simple de usar y más rápido de implementar.</p>
               </div>
             </div>
         </article>
 
-        <article class="chapter" id="entregar" data-step="Entregar">
+        <article class="chapter" id="entregar">
             <h3 class="chapter__title">50 pantallas para una cuenta de tres pagos</h3>
             <p class="chapter__with">Con desarrollo y QA de la célula Verifone</p>
-            <p>Lo que se ve es corto. Lo que recibió desarrollo incluye cada camino que puede tomar un pago, también los que salen mal. Cada cuadro es una pantalla del flujo.</p>
+            <p class="chapter__text">Lo que se ve es corto. Lo que recibió desarrollo incluye cada camino que puede tomar un pago, también los que salen mal. Cada cuadro es una pantalla del flujo.</p>
             <div class="map">
               <ol class="map__rows">
                 <li class="map__row"><span class="map__label">Pago 1<b>21</b></span><span class="map__tiles" aria-hidden="true"><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile"></i><i class="tile tile--no"></i><i class="tile tile--no"></i><i class="tile"></i><i class="tile"></i><i class="tile tile--alt"></i><i class="tile"></i><i class="tile"></i></span></li>
@@ -238,7 +239,7 @@
             <a class="btn btn-outline" href="../media/division.png" target="_blank" rel="noopener">Ver el flujo original completo</a>
         </article>
 
-        <article class="chapter" id="resultado" data-step="Resultado">
+        <article class="chapter" id="resultado">
             <h3 class="chapter__title">El NPS subió de 4 a 9</h3>
             <p class="chapter__with">Piloto en 100 comercios, a cargo de la dirección de pagos presenciales de Transbank</p>
             <table class="pairs">
@@ -248,11 +249,11 @@
                 <tr><th scope="row">Cero descuadres de caja</th><td>El terminal saca el cálculo y muestra el saldo.</td></tr>
               </tbody>
             </table>
-            <p class="note">Cifras referenciales del piloto. El detalle es confidencial de Transbank.</p>
-            <blockquote class="voice">
-              <p>...resultados comprobables en NPS y satisfacción de clientes.</p>
-              <footer>Rodrigo Krebs, sobre las iniciativas en que trabajamos juntos. <a href="https://www.linkedin.com/in/francisco-orellana-v/details/recommendations/" target="_blank" rel="noopener">Ver recomendación en LinkedIn</a></footer>
-            </blockquote>
+            <p class="chapter__note">Cifras referenciales del piloto. El detalle es confidencial de Transbank.</p>
+            <figure class="voice">
+              <blockquote class="voice__text">...resultados comprobables en NPS y satisfacción de clientes.</blockquote>
+              <figcaption class="voice__who">Rodrigo Krebs, sobre las iniciativas en que trabajamos juntos. <a href="https://www.linkedin.com/in/francisco-orellana-v/details/recommendations/" target="_blank" rel="noopener">Ver recomendación en LinkedIn</a></figcaption>
+            </figure>
         </article>
           </div>
         </div>
@@ -263,13 +264,10 @@
     <nav class="breadcrumb-nav case-nav" aria-label="Navegación entre casos">
         <div class="container">
             <div class="case-nav-track">
-                <a href="delcocar.html" class="case-nav-prev" aria-label="Caso anterior: Sitio web de Delcocar">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-                    <span class="case-nav-label">Sitio web de Delcocar</span>
-                </a>
-                <span class="case-nav-identity">Caso 2 de 6</span>
-                <a href="ecosistemas.html" class="case-nav-next" aria-label="Caso siguiente: Ecosistema POS">
-                    <span class="case-nav-label">Ecosistema POS</span>
+                <div class="case-nav-ghost"></div>
+                <span class="case-nav-identity">Caso 1 de 7</span>
+                <a href="pedidos.html" class="case-nav-next" aria-label="Caso siguiente: Oliva Pedidos">
+                    <span class="case-nav-label">Oliva Pedidos</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
             </div>
@@ -281,7 +279,6 @@
     <p>© 2026 Francisco Orellana, fcoux.pd · Santiago, Chile.</p>
   </footer>
   <script src="../js/main.js"></script>
-  <script src="../js/pos.js"></script>
-  <script src="../js/story.js"></script>
+  <script type="module" src="../js/pos.js"></script>
 </body>
 </html>
