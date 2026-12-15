@@ -1,20 +1,11 @@
-import { $, renderSteps, onStep, say, pointTo } from './estudio.js';
+import { $, renderSteps, onStep, say } from './estudio.js';
+import { money, mountTerminal, markKey, aimHint, screenHTML } from './terminal.js';
 
 const TOTAL = 100000;
 const MAX = 6;
 const TIPS = [0, 10, 15];
 const NAMES = ['Ana', 'Pedro', 'Sofía', 'Luis', 'Eva', 'Tomás'];
 const TONES = ['a', 'b', 'c', 'd', 'a', 'b'];
-const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#', 'no', 'del', 'ok'];
-const LABEL = { no: 'Rojo: cancelar', del: 'Amarillo: borrar', ok: 'Verde: aceptar', '*': 'Asterisco', '#': 'Numeral' };
-const ICON = {
-  no: '<path d="M6 6l12 12M18 6L6 18"/>',
-  del: '<path d="M20 12H5M11 6l-6 6 6 6"/>',
-  ok: '<path d="M19 6v7H6M11 8l-5 5 5 5"/>',
-};
-const TAP = '<svg class="screen__tap" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><ellipse cx="24" cy="16" rx="22" ry="14"/><path d="M16 12q2.500 4 0 8M22 10q4 6 0 12M28 8q5.500 8 0 16"/></svg>';
-
-const money = (n) => '$' + n.toLocaleString('es-CL');
 const read = (v) => (typeof v === 'function' ? v() : v);
 
 let s;
@@ -194,6 +185,7 @@ function pay() {
 }
 
 function press(k) {
+  if (s.view === 'card' && k === 'ok') pay();
   if (['approved', 'end', 'card'].includes(s.view)) return;
   const v = VIEWS[s.view];
   if (k === 'no') go('home');
@@ -207,15 +199,6 @@ function press(k) {
   }
 }
 
-function screenHTML({ title, lines, foot, stack, list, tap, mark }) {
-  const row = (l, i) => (Array.isArray(l) ? `<div class="screen__row ${mark === i ? 'screen__row--mark' : ''}"><span>${l[0]}</span><span>${l[1]}</span></div>` : `<div ${mark === i ? 'class="screen__row--mark"' : ''}>${l}</div>`);
-  const center = foot && (foot.length === 1 || stack);
-  const bar = foot
-    ? `<div class="screen__bar ${center ? 'screen__bar--center' : ''}">${stack ? `<span>${foot.join('<br>')}</span>` : foot.map((f) => `<span>${f}</span>`).join('')}</div>`
-    : '';
-  return `<div class="screen__bar screen__bar--center ${mark === 'title' ? 'screen__bar--mark' : ''}">${title}</div><div class="screen__body ${list ? 'screen__body--list' : 'screen__body--center'}">${lines.map(row).join('')}${tap ? TAP : ''}</div>${bar}`;
-}
-
 function render(message) {
   const v = VIEWS[s.view];
   const spec = { ...v, title: read(v.title), lines: v.body() };
@@ -223,8 +206,7 @@ function render(message) {
   $('screen').innerHTML = screenHTML(spec);
   $('screen').setAttribute('aria-label', [spec.title, ...spec.lines.flat(), ...(v.foot || [])].join('. '));
   say(message || read(v.hint));
-  const next = v.next();
-  document.querySelectorAll('.key').forEach((b) => b.classList.toggle('key--next', b.dataset.key === next));
+  markKey(v.next());
   const now = read(v.step);
   renderSteps(stepList(now), now);
   renderDock();
@@ -233,11 +215,8 @@ function render(message) {
   $('restart').disabled = s.view === 'total' && !s.input;
 }
 
-// El globo queda a la izquierda del terminal, a la altura de lo que hay que tocar.
 function placeHint() {
-  const target = document.querySelector('.key--next') || (s.view === 'approved' ? $('screen') : $('keys'));
-  const box = target.getBoundingClientRect();
-  pointTo($('pos').getBoundingClientRect().left - 16, box.top + box.height / 2, 'left');
+  aimHint(s.view === 'approved' ? $('screen') : $('keys'));
 }
 
 function stepList(now) {
@@ -294,30 +273,13 @@ const STILLS = {
 };
 document.querySelectorAll('[data-screen]').forEach((el) => { el.innerHTML = screenHTML(STILLS[el.dataset.screen]); });
 
-$('keys').innerHTML = KEYS.map((k, i) => {
-  const icon = ICON[k] && `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-  return `<button class="key ${icon ? `key--${k}` : ''}" type="button" style="--row: ${Math.floor(i / 3)}" data-key="${k}" ${LABEL[k] ? `aria-label="${LABEL[k]}"` : ''}>${icon || `<span>${k}</span>`}</button>`;
-}).join('');
-
-$('keys').addEventListener('click', (e) => {
-  const b = e.target.closest('.key');
-  if (b) press(b.dataset.key);
-});
+mountTerminal(press);
 $('dock').addEventListener('click', (e) => {
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (act) ({ pay, other: startOther })[act]();
 });
 onStep(back);
 $('restart').addEventListener('click', start);
-
-document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const k = /^\d$/.test(e.key) ? e.key : { Backspace: 'del', Escape: 'no', Enter: 'ok' }[e.key];
-  if (!k || (k === 'ok' && e.target.closest('button, a'))) return;
-  e.preventDefault();
-  if (k === 'ok' && s.view === 'card') pay();
-  else press(k);
-});
 
 start();
 window.addEventListener('resize', placeHint);

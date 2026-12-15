@@ -167,7 +167,7 @@ main { overflow-x: clip; }
   .stage__restart { display: inline-flex; }
 
   .steps { max-width: none; gap: var(--sp-4); }
-  .step { min-height: 3.75rem; }
+  .step { min-height: 3.875rem; }
   .step--done .step__name { display: block; }
   .step__value { font-size: var(--text-2xl); }
 

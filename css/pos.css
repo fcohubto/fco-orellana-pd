@@ -1,5 +1,5 @@
-/* PAGO EN RESTAURANTES — terminal, boleta y evidencia propia del caso.
-   Pasos, instrucción y relato vienen de estudio.css.
+/* PAGO EN RESTAURANTES — boleta y evidencia propia del caso.
+   Pasos, instrucción y relato vienen de estudio.css; el POS, de terminal.css.
    ================================================ */
 
 
@@ -9,199 +9,12 @@
   --team: 1.4fr 1fr 1.2fr 0.7fr;
   --duo:  22rem 1fr;
 
-  --c-glow: #26292f;
-
-  --c-paper: #ffffff;
-  --c-press: #d9dee1;
-  --c-rule: #b9c0c5;
-  --c-key-ink: #14181b;
-  --c-pos-body: #2b2f33;
-  --c-pos-edge: #14171a;
-  --c-plate: #c3c7c6;
-  --c-plate-dark: #9a9f9d;
-  --c-key: #a9b0ae;
-  --c-key-no: #f2545b;
-  --c-key-del: #f7cf46;
-  --c-key-ok: #3aa568;
-  --c-screen: #fbfcfe;
-  --c-screen-ink: #0d1420;
-  --c-tile: #6c757c;
-  --c-brand: #e8476a;
-  --c-card-a: #1f3fb8;
-  --c-card-b: #8a1f4d;
-  --c-card-c: #10605a;
-  --c-card-d: #5b3a9e;
-  --c-chip: #e3c878;
-  --c-print: #26262b;
-  --c-thermal: #fdfdfb;
-  --c-thermal-shade: #eceae4;
-
-  --lh-screen:  1.375;
-  --font-pos:   'Roboto', Arial, sans-serif;
+  --c-print:    #26262b;
   --font-print: 'Sometype Mono', 'Consolas', monospace;
 }
-html[data-theme="light"] { --c-glow: transparent; }
 
 
-/* 2. TERMINAL */
-
-/* Terminal: se dibuja en em, 1em = 16 unidades del SVG, y escala con el alto de la ventana */
-.pos {
-  position: relative;
-  width: 20em;
-  height: 36.375em;
-  font-size: clamp(0.875rem, calc((100dvh - 15rem) / 36.5), 1rem);
-  isolation: isolate;
-}
-.pos::before { content: ''; position: absolute; z-index: -2; inset: -4em -7em; background: radial-gradient(closest-side, var(--c-glow), transparent); }
-.pos :focus-visible { outline-color: var(--c-paper); outline-offset: 3px; }
-.pos__shell {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0.2em 0.2em rgb(20 24 27 / 0.3)) drop-shadow(0 1.5em 1.25em rgb(20 24 27 / 0.32));
-}
-.pos__brand { font-family: var(--font); font-size: 22px; font-weight: var(--fw-bold); letter-spacing: -0.04em; fill: var(--c-brand); }
-
-.pos__slip {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: 3.5em;
-  right: 3.75em;
-  height: 1.5em;
-  background: linear-gradient(var(--c-thermal), var(--c-thermal-shade));
-  box-shadow: 0 0 0.25em rgb(20 24 27 / 0.25);
-  opacity: 0;
-  transition: transform 0.5s steps(7);
-}
-[data-view='approved'] .pos__slip { opacity: 1; transform: translateY(-0.75em); }
-[data-view='end'] .pos__slip { opacity: 1; transform: translateY(-0.5em); }
-
-.pos .screen {
-  position: absolute;
-  top: 7.5em;
-  left: 2.625em;
-  width: 14.375em;
-  height: 9em;
-  font-size: 1em;
-  line-height: 1.3;
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6), inset 0 0.15em 0.5em rgb(13 20 32 / 0.16);
-}
-
-.pos__pad { position: absolute; top: 21.625em; left: 3.0625em; width: 13.5em; }
-.pos__keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em 0.75em; transition: opacity 0.2s; }
-.pos__keys[inert] { opacity: 0.4; }
-[data-view='end'] .pos__keys { opacity: 0; }
-
-.pos .screen::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0.14) 0 28%, transparent 28.5%);
-}
-
-.screen {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  border: 2px solid var(--c-screen-ink);
-  font-family: var(--font-pos);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-screen);
-  color: var(--c-screen-ink);
-  background: var(--c-screen);
-}
-.screen__bar {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 var(--sp-2);
-  color: var(--c-screen);
-  background: var(--c-screen-ink);
-}
-.screen__bar--center { justify-content: center; text-align: center; }
-.screen__body { padding: var(--sp-1) var(--sp-2); display: grid; align-content: center; white-space: pre; }
-.screen__body--center { text-align: center; }
-.screen__row { display: flex; justify-content: space-between; }
-.screen__tap { width: 2.5rem; display: block; margin: var(--sp-1) auto 0; }
-.screen__body--list { align-content: start; padding-top: 0.5em; }
-.screen__bar--mark, .screen__row--mark { color: var(--c-screen-ink); background: var(--c-key-del); }
-.screen__row--mark { margin-inline: calc(var(--sp-2) * -1); padding-inline: var(--sp-2); }
-
-.key {
-  color: var(--c-key-ink);
-  --tone: var(--c-key);
-  position: relative;
-  height: 2.1875em;
-  display: grid;
-  place-items: center;
-  border-radius: 1.1em;
-  font-family: var(--font-pos);
-  font-size: 1em;
-  background: linear-gradient(rgb(255 255 255 / 0.22), transparent 45%, rgb(0 0 0 / 0.1)), var(--tone);
-  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.5), 0 0.1em 0 var(--c-pos-edge), 0 0.15em 0.3em rgb(0 0 0 / 0.7);
-  transition: transform 0.06s, box-shadow 0.06s;
-  touch-action: manipulation;
-}
-.key > span { font-size: 1.1875em; }
-/* Arco del teclado: la columna central baja y las filas se cierran hacia la base */
-.key:nth-child(3n + 1) { rotate: 2deg; translate: calc(var(--row) * 0.07em) 0; }
-.key:nth-child(3n + 2) { translate: 0 0.25em; }
-.key:nth-child(3n) { rotate: -2deg; translate: calc(var(--row) * -0.07em) 0; }
-/* La zona de toque cubre también la separación entre teclas */
-.key::after { content: ''; position: absolute; inset: -0.28em -0.37em; }
-.key:hover { filter: brightness(1.08); }
-.key:active { transform: translateY(0.12em); box-shadow: inset 0 0.15em 0.25em rgb(0 0 0 / 0.35); }
-.key--no { --tone: var(--c-key-no); }
-.key--del { --tone: var(--c-key-del); }
-.key--ok { --tone: var(--c-key-ok); }
-.key--next { outline: 3px solid var(--c-paper); outline-offset: 1px; animation: next 1.2s ease-in-out infinite; }
-.key svg { width: 1.375em; height: 1.375em; }
-@keyframes next { 50% { outline-offset: 4px; } }
-
-/* Sobre el teclado: tarjeta o cierre */
-.dock { position: absolute; inset: 0 -1em; display: grid; align-content: center; gap: var(--sp-3); }
-.card {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1.586;
-  padding: var(--sp-4);
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: start;
-  text-align: left;
-  border-radius: 0.875rem;
-  color: var(--c-paper);
-  background: var(--tone, var(--c-card-a));
-  box-shadow: 0 1rem 1.75rem -0.5rem rgb(0 0 0 / 0.6);
-  animation: card-in 0.45s var(--curve);
-  transition: transform 0.2s var(--curve);
-  touch-action: manipulation;
-}
-.card::before {
-  content: '';
-  width: 2.25rem;
-  height: 1.625rem;
-  border-radius: var(--radius-sm);
-  background: var(--c-chip);
-}
-.card:hover { transform: translateY(-0.375rem); }
-.card--paying { animation: card-pay 0.5s var(--curve) forwards; }
-.card__action { align-self: center; font-size: var(--text-h3); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
-.card__name { font-weight: var(--fw-medium); }
-@keyframes card-in { from { transform: translateY(65%) rotate(5deg); opacity: 0; } }
-@keyframes card-pay {
-  45% { transform: translateY(-38%) scale(0.94); opacity: 1; }
-  to { transform: translateY(-38%) scale(0.94); opacity: 0; }
-}
-.dock__btn { width: 100%; display: grid; place-items: center; border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: var(--fw-bold); text-align: center; color: var(--c-key-ink); min-height: 3.25rem; background: var(--c-paper); box-shadow: none; }
-.dock__btn:hover { background: var(--c-press); }
-.dock__btn--second { color: var(--c-paper); background: var(--c-pos-body); box-shadow: inset 0 0 0 1.5px var(--c-paper); }
-.dock__btn--second:hover { background: var(--c-pos-edge); }
-
-
-/* 3. BOLETA */
+/* 2. BOLETA */
 
 .receipt { display: none; width: 100%; max-width: 18.5rem; margin-inline: auto; filter: drop-shadow(0 0.125rem 0.125rem rgb(20 24 27 / 0.12)) drop-shadow(0 1rem 1.25rem rgb(20 24 27 / 0.16)); }
 .receipt__filter { position: absolute; width: 0; height: 0; }
@@ -249,21 +62,7 @@ html[data-theme="light"] { --c-glow: transparent; }
 [data-view='end'] .receipt { display: block; }
 
 
-/* 4. EVIDENCIA */
-
-.lcd { display: inline-block; padding: var(--sp-2) var(--sp-3); font-family: var(--font-pos); font-size: var(--text-sm); font-weight: var(--fw-medium); white-space: nowrap; color: var(--c-screen-ink); background: var(--c-screen); box-shadow: inset 0 0 0 2px var(--c-screen-ink); }
-.lcd--bar { color: var(--c-screen); background: var(--c-screen-ink); }
-html[data-theme="dark"] .lcd--bar { box-shadow: inset 0 0 0 1px var(--c-border-mid); }
-
-.plate {
-  width: 100%;
-  max-width: 20rem;
-  padding: var(--sp-5);
-  border-radius: var(--radius);
-  background: linear-gradient(160deg, var(--c-plate), var(--c-plate-dark));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
-}
-.plate .screen { width: 100%; height: 9.5rem; font-size: var(--text-base); }
+/* 3. EVIDENCIA */
 
 .strip { list-style: none; display: grid; gap: var(--sp-8); }
 .strip p { max-width: 34ch; margin-top: var(--sp-3); line-height: var(--lh-base); color: var(--c-ink); }
@@ -278,24 +77,15 @@ html[data-theme="dark"] .lcd--bar { box-shadow: inset 0 0 0 1px var(--c-border-m
 .map__label b { margin-left: var(--sp-2); font-weight: var(--fw-semibold); color: var(--c-ink); }
 .map__tiles { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
 
-/* Cada cuadro es una pantalla del POS en miniatura: barra de título y cuerpo */
-.tile { --tone: var(--c-screen-ink); display: block; flex: none; width: 1.75rem; height: 1.375rem; border: 2px solid var(--tone); border-top-width: 0.4375rem; background: var(--c-screen); }
-.tile--no { --tone: var(--c-key-no); }
-.tile--alt { --tone: var(--c-cyan); }
-html[data-theme="dark"] .tile:not(.tile--no, .tile--alt) { --tone: var(--c-tile); }
 .map__key { list-style: none; display: grid; gap: var(--sp-4); font-size: var(--text-sm); line-height: var(--lh-base); color: var(--c-ink-soft); }
 .map__key li { display: flex; gap: var(--sp-3); }
 .map__key b { display: block; font-weight: var(--fw-semibold); color: var(--c-ink); }
 
 
-/* 5. VENTANAS */
+/* 4. VENTANAS */
 
 @media (min-width: 64rem) {
-  .stage { grid-template: "progress progress progress" auto "intro play prop" 1fr / minmax(0, 1fr) auto minmax(0, 1fr); }
-  .pos { font-size: clamp(0.875rem, calc(var(--play-h) / 36.5), 1.25rem); }
   .receipt { display: block; max-width: 17rem; margin: 0 0 0 auto; }
-
-  .lcd { font-size: var(--text-base); }
   .strip { grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); }
   .strip .plate { padding: var(--sp-3); }
   .strip .screen { font-size: var(--text-sm); }
