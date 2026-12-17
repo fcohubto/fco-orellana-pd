@@ -1,8 +1,6 @@
 const navbar = document.getElementById("navbar");
 const sectionIds = ["about", "projects", "contact"];
 const navLinks = document.querySelectorAll(".desktop-nav a[href^='#'], .mobile-menu a[href^='#']");
-const desktopNavLinks = document.querySelectorAll(".desktop-nav a[href^='#']");
-const mobileNavLinks = document.querySelectorAll(".mobile-menu a[href^='#']");
 const themeToggle = document.getElementById("themeToggle");
 const menuToggle = document.getElementById("menuToggle");
 const mobileMenu = document.getElementById("mobileMenu");
@@ -31,23 +29,33 @@ navLinks.forEach((link) => {
     });
 });
 
-/* ACTIVE SECTION IN MAIN NAV (Intersection Observer 1) */
+/* ACTIVE SECTION IN MAIN NAV */
 const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-if (sections.length) {
-    const mainObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const activeId = `#${entry.target.id}`;
-            [...desktopNavLinks, ...mobileNavLinks].forEach((link) => {
-                if (link.getAttribute("href") === activeId) {
-                    link.setAttribute("aria-current", "page");
-                } else {
-                    link.removeAttribute("aria-current");
-                }
-            });
+if (sections.length && navLinks.length) {
+    let navQueued = false;
+
+    const updateActiveSection = () => {
+        navQueued = false;
+        const line = window.innerHeight * 0.4;
+        const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        const passed = sections.filter((section) => section.getBoundingClientRect().top <= line);
+        const active = atEnd ? sections[sections.length - 1] : passed[passed.length - 1];
+
+        navLinks.forEach((link) => {
+            if (active && link.getAttribute("href") === `#${active.id}`) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
         });
-    }, { rootMargin: "-40% 0px -45% 0px", threshold: 0.1 });
-    sections.forEach((section) => mainObserver.observe(section));
+    };
+
+    const queueActiveSection = () => {
+        if (navQueued) return;
+        navQueued = true;
+        requestAnimationFrame(updateActiveSection);
+    };
+
+    window.addEventListener("scroll", queueActiveSection, { passive: true });
+    window.addEventListener("resize", queueActiveSection);
+    updateActiveSection();
 }
 
 /* THEME TOGGLE */

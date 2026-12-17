@@ -261,12 +261,18 @@ html[data-theme="light"] .navbar {
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
   color: var(--c-ink-soft);
-  transition: color var(--ease);
+  padding-block: var(--sp-1);
+  border-block: 2px solid transparent;
+  transition: color var(--ease), border-color var(--ease);
 }
 
 .desktop-nav a:hover,
-.desktop-nav a[aria-current="page"] {
+.desktop-nav a[aria-current] {
   color: var(--c-ink);
+}
+
+.desktop-nav a[aria-current] {
+  border-bottom-color: var(--c-cyan);
 }
 
 
@@ -322,6 +328,11 @@ html[data-theme="light"] .navbar {
 
 .mobile-menu a:last-child { border-bottom: none; }
 .mobile-menu a:hover { color: var(--c-cyan); }
+
+.mobile-menu a[aria-current] {
+  font-weight: var(--fw-semibold);
+  color: var(--c-ink);
+}
 
 
 /* 6. TAGS */
